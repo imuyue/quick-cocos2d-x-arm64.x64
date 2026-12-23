@@ -38,3 +38,13 @@ quick/player/win32/
 # macOS / iOS build artifacts
 **/DerivedData/
 *.app.dSYM/
+
+# Android NDK build & packaging artifacts
+*.apk
+*.aab
+*.keystore
+**/obj/local/
+**/jni/*.o
+**/dist/
+ndk-build-error.log
+

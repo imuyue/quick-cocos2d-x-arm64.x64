@@ -254,12 +254,12 @@ quick\player\proj.x64\Release.x64\libcocos2d.dll</code></pre>
 <p><code>player3.exe</code> 和 x64 引擎编译<strong>不需要</strong> Java 或 Android NDK。只有当你需要编译 Android 包（<code>.so</code> / <code>.apk</code>）时才需要额外安装：</p>
 
 <ul>
-<li><strong>Java JDK</strong>（建议使用与旧版 Android Gradle 工具兼容的版本，并配置 <code>JAVA_HOME</code>）</li>
-<li><strong>Android SDK</strong></li>
-<li><strong>Android NDK</strong>（本引擎使用 Lua 5.1.5，支持 <code>arm64-v8a</code> 与 <code>armeabi-v7a</code>）</li>
+<li><strong>JDK 17</strong>（配置 <code>JAVA_HOME</code>）</li>
+<li><strong>Android SDK</strong>（含 Build Tools 与 <code>android.jar</code>，配置 <code>ANDROID_HOME</code>）</li>
+<li><strong>Android NDK</strong>（推荐 <strong>NDK r21e</strong>，配置 <code>NDK_ROOT</code> 或 <code>ANDROID_NDK_ROOT</code>，支持 <code>arm64-v8a</code> / <code>armeabi-v7a</code> / <code>x86_64</code>）</li>
 </ul>
 
-<p>编译 Android 工程的方法请参考 <a href="../compile-android/zh.md">编译 Android 工程</a>。</p>
+<p>配置好环境变量后，无需 Ant 或 Gradle，直接在仓库根目录执行 <code>build-android.bat</code> 即可打包出 APK，详见 <a href="../compile-android/zh.md">编译 Android 工程</a>。</p>
 
 <p>~</p>
 

@@ -1,275 +1,144 @@
+# 编译 Android 工程（支持 ARM64 / arm64-v8a）
 
-编译 Android 工程
-================
+本引擎支持打包 **ARM64（`arm64-v8a`）**、**x86 64 位（`x86_64`）** 以及 **ARMv7（`armeabi-v7a`）** 的 Android APK。原生层使用标准 **Lua 5.1.5** 和 **libc++（`c++_static`）**，最低系统版本为 **Android 5.0（API 21）**。
 
-要编译 Android 功能，必须使用最新版本的 Android SDK 和`指定的 r9d 版本` Android NDK。
-
-
-## 安装 Android SDK 和 NDK
-
-不管是 Mac 还是 Windows 环境，都需要从 [http://developer.android.com/sdk/](http://developer.android.com/sdk/) 下载最新版本的 ADT Bundle。
-
-下载解压缩以后，运行 `sdk/tools` 目录中的 `android` 工具，对 SDK 进行更新。
-
-> 由于网络问题，大家需要代理才能完成更新操作。
-
-由于 cocos2d-x 还不支持最新的 NDK r10，所以我们需要从网络上搜索 NDK r9d 用于编译。
-
-> SDK 和 NDK 不能放在包含中文和空格的目录中。
-> Windows 下，SDK/NDK 必须和 quick 的文件放在同一个分区中。
-
-在完成 SDK 和 NDK 的下载安装后，我们需要做一些环境配置工作：
-
--   Mac 下修改 .profile 文件：
-
-    启动 终端 应用程序, 运行命令:
-
-    ~~~
-    $ if [ -f ~/.profile ]; then open -e ~/.profile; fi
-    ~~~
-
-    如果没看到文本编辑窗口出现，则运行以下命令：
-
-    ~~~
-    $ if [ -f ~/.bash_profile ]; then open -e ~/.bash_profile; fi
-    ~~~
-
-    添加以下代码：
-
-    ~~~
-    export ANDROID_NDK_ROOT=NDK绝对路径
-    export ANDROID_SDK_ROOT=SDK绝对路径
-    export ANDROID_HOME=${ANDROID_SDK_ROOT}
-    ~~~
-
-    例如：
-
-    ~~~
-    export ANDROID_NDK_ROOT=/Users/dualface/android-ndk-r9d
-    export ANDROID_SDK_ROOT=/Users/dualface/android-sdk
-    export ANDROID_HOME=${ANDROID_SDK_ROOT}
-    ~~~
-
--   Windows 下在系统设置里添加以下环境变量：
-
-    ~~~
-    ANDROID_NDK_ROOT=NDK绝对路径
-    ANDROID_SDK_ROOT=SDK绝对路径
-    ANDROID_HOME=%ANDROID_SDK_ROOT%
-    ~~~
-
-    例如：
-
-    ~~~
-    ANDROID_NDK_ROOT=C:\Work\android-ndk-r9d
-    ANDROID_SDK_ROOT=C:\Work\android-sdk
-    ANDROID_HOME=%ANDROID_SDK_ROOT%
-    ~~~
-
-
-## 编译 samples/anysdk
-
-quick 中带有一个 AnySDK 的示例，我们可以编译这个示例来检查准备工作是否就绪：
-
-> AnySDK 是一个极为方便的工具，可以大大减低接入 SDK 的工作量。
-> 
-> 详情请访问：[http://www.anysdk.com/](http://www.anysdk.com/)
-> 
-> AnySDK 为 CP 商提供一套第三方SDK接入解决方案，整个接入过程，不改变任何 SDK 的功能、特性、参数等，对于最终玩家而言是完全透明无感知的。目的是让 CP 商能有更多时间更专注于游戏本身的品质，所有 SDK 的接入工作统统交给我们吧。第三方 SDK 包括了渠道 SDK、用户系统、支付系统、广告系统、统计系统、分享系统等等。我们不开 SDK，我们只帮您轻松接入第三方 SDK！
-
-1.  新建一个工程,把 AnySDK 示例中的src,res文件夹覆盖对应文件夹
-2.  打开终端窗口，进入新工程的 `frameworks/runtime-src/proj.android` 目录
-3.  如果是 Mac 系统，运行 `./build_native.sh`，Windows 系统则运行 `build_native.bat`
-4.  如果一切顺利，我们将看到输出信息的最后几行：
-
-    ~~~
-    SharedLibrary  : libgame.so
-    Install        : libgame.so => libs/armeabi/libgame.so
-    ~~~
-
-注意:
-
-1.  `proj.android` 包含了anysdk,需要用anysdk来集成第三方sdk的推荐用这个工程, `proj.android_no_anysdk` 不包含anysdk
-2.  `build_native.sh` 编译的是debug版本, `build_native_release.sh` 编译的是release版本
-
-
-
-如果编译失败，请仔细检查 SDK/NDK 版本、安装路径。
-
-> 修改了环境设置后，必须重新打开终端窗口才能生效。
-
-
-
-运行 `build_native` 只是编译了 C++ 部分，而 Android 应用还存在 Java 部分，这时就需要 Eclipse ADT 来进行了。
-
-### 将项目导入 Eclipse ADT
-
-在先前下载的 `ADT Bundle` 中，已经包含了 Eclipse ADT 工具。只需要从 `eclipse` 目录中启动即可。下面的截图是 Mac 系统，但 Windows 系统中的操作完全一致。
-
-启动后，需要先导入 cocos2d-x 的 Java 库：
-
-1.  选择菜单 File -> Import, 再选择 Android -> Existing Android Code Into Workspace
-2.  点击 Browse 按钮, 选择新工程目录中的 `frameworks/cocos2d-x/cocos/platform/android/java`
-3.  点击 "Finish" 完成操作。
-
-接下来导入 AnySDK 示例的 Android 工程：
-
-1.  重复上述步骤，导入 `frameworks/runtime-src/proj.android`
-2.  在 `AnySDK` 工程上点击右键选择菜单 "Properties" 打开工程设置对话框
-3.  从左侧选择 `Android`，然后点击右侧 "Add" 按钮，添加 `v3quick` 库。如果添加之前 `v3quick` 库已经在 `Library` 列表中，则删除后重新添加
-4.  检查 `Project Build Target` 是否是最新版本的 SDK
-
-    ![](res/check-project-properties.png)
-
-
-
-如果完成上述操作后，Eclipse ADT 窗口 `Package Explorer` 列出的 `v3quick` 和 `AnySDK` 项目文件夹上有红色错误图标。请仔细检查 `v3quick` 和 `AnySDK` 项目的操作步骤，以及 `Project Build Target` 是否是最新版本的 SDK。
-
-
-
-### 设置 Android 设备允许真机调试 ###
-
-Android 官方文档：http://developer.android.com/tools/device.html
-
-1.  Enable USB debugging on your device.
-
-    -   On most devices running Android 3.2 or older, you can find the option under Settings > Applications > Development.
-    -   On Android 4.0 and newer, it’s in Settings > Developer options.
-
-        Note: On Android 4.2 and newer, Developer options is hidden by default. To make it available, go to Settings > About phone and tap Build number seven times. Return to the previous screen to find Developer options.
-    
-    -   在系统设置中找到“开发者选项”，打开“USB调试”。Android 4.2 开始，`开发者选项`默认是隐藏的，需要打开`设置->关于`界面，然后在`Build Number`上点击七次才能打开`开发者选项`。
-
-2.  Set up your system to detect your device.
-
-    -   If you’re developing on Windows, you need to install a USB driver for adb. For an installation guide and links to OEM drivers, see the OEM USB Drivers document.
-
-    -   根据不同的机型，也许需要安装该机型特定的 USB 驱动程序。例如 Moto 就必须安装 Moto 的 USB 驱动。
-
-3.  Connect your device.
-    
-    完成设置后，将设备连接到开发机，并解锁设备。
-
-
-
-### 在设备上测试 AnySDK 示例 ###
-
-1.  在 Eclipse ADT 里选择菜单 Window -> Show View -> Other…, 再选择 Android -> Devices
-
-2.  如果设备设置完成，那么在 Devices 标签页中就可以看到你的设备
-
-3.  在 `AnySDK` 项目上点击鼠标右键, 选择菜单 Debug As -> Android Application. 如果一切正常，等一会儿就可以在设备上看到运行画面了：
-
-    ![](res/run-on-device.png)
-
-
-
-## 使用 build_apk 脚本快速生成 apk
-
-> 首先确保已经能够正常编译 Android 项目。
-
-如果是 Windows 系统，还需要添加 `JAVA_HOME` 环境变量，指向 JDK 所在目录。并且将 JDK 的 `bin` 目录路径加入 `PATH` 环境变量。
-
-如果环境未搭建好或者未配置好，运行时会在命令行报相关错误提示并返回非 0 的错误码。
-
-
-
-### 运行 build_apk
-
-在终端窗口中，进入工程的 proj.android 目录，然后运行 build_apk 脚本。
-
--   如果执行成功，将生成 `proj.android/<项目名-日期-时间>.apk` 文件，并返回 0 值。
--   如果执行失败，将显示错误信息，并返回非 0 错误代码。
-
-
-
-build_apk 支持下列参数：
-
--   -classpath <路径>
-
-    指定查找用户类文件的位置。
-
-    如果有额外的第三方 jar 包需要集成可能会需要添加此参数。默认情况下不需要指定此参数。
-
--   -jv <版本号>
-    
-    指定要使用的 JDK 版本号。默认参数为1.6。
-
-    如果使用其他版本的 JDK，可能需要指定此参数与要使用的 JDK 版本相一致。
-
--   -api <版本号>
-
-    指定要使用的 Android 的 api 版本号。默认参数为19，即使用 android-19。
-
--   -bt <版本号>
-
-    指定要使用的 ADT 的 build tools的版本号
-
-    一般不需要指定此参数，脚本运行时会自动到 ANDROID_SDK_ROOT/build-tools 目录下查找可用的版本。如果此目录下有多个版本，例如有 android-4.4.2 和 android-4.3 ，则可以通过 `-bt 4.4.2` 来强制指定其中的 4.4.2 版本，但即使不指定也会找到其中一个来使用。
-
--   -k <文件路径> -kp <口令> -ksa <密钥库名称>
-
-    三个参数分别指定：要用于签名的密匙库文件，密钥库口令和密匙库名称。
-
-    例如 -k mycert.keystore -kp 123456 -ksa mycert
-
--   -nosign
-
-    不对 apk 进行签名。
-
-    指定这个参数后，输出的 apk 文件名是 `proj.android/<项目名-日期-时间>-unsigned.apk` 。
-   
--  -bldm release
-
-   编译relase版本, 要debug版不要加此参数
-
-
-### 注意事项
-
--   JDK 1.7以上的版本，在指定相关参数后可以打包成功，但打包出来的apk在真机可能无法安装和运行，请尽量使用 JDK 1.6版本。
--   旧版本 ADT 的目录结构不同，有可能造成无法找到 build tools 等，造成打包失败。
+引擎根目录提供了一键打包脚本 **`build-android.bat`**（内部调用 `tools/build-android.ps1`）。它直接在命令行完成原生库编译、资源编译、dex 生成、APK 打包对齐与签名，**不需要安装或配置 Ant、Gradle，也不需要 Eclipse ADT**。
 
 ~
 
-## 使用模块化编译缩小 apk 体积
+## 环境要求
 
-在 quick 中可以使用模块化编译功能，按照项目需求编译出更小的可执行文件。
+开始编译前，请准备以下工具（注意路径中不要包含中文和空格）：
 
-要启用这个功能，开发者需要打开项目中的 `proj.android/jni/Application.mk` 文件，然后将不需要的模块值改为 `0`。
+1. **Android NDK**（推荐 **NDK r21e**；任何支持 `arm64-v8a` 与 `libc++` 的 NDK r16+ 理论上均可，但本文以 NDK r21e 实测）
+   - 不支持老旧的 NDK r9d（没有 `arm64-v8a` 工具链）。
+   - 配置方式（任选其一）：
+     - 设置环境变量 `NDK_ROOT` 或 `ANDROID_NDK_ROOT` 指向 NDK 根目录。
+     - 或者在运行脚本时传入 `-NdkRoot "你的NDK路径"`。
+2. **Android SDK**（需包含 Build Tools 和 Platform）
+   - 推荐 Build Tools 30+ / 35.0.0（脚本自动使用包含 `aapt2.exe` 的最高版本）。
+   - 至少安装一个 Android Platform（例如 `platforms/android-35/android.jar`，脚本自动选取最高版本）。
+   - 配置方式：设置环境变量 `ANDROID_HOME` 或 `ANDROID_SDK_ROOT`，或运行时传入 `-SdkRoot "你的SDK路径"`。
+3. **JDK 17**（或其他 64 位 JDK，用于 `javac` 与 `keytool`）
+   - 脚本会优先尝试查找 `JAVA_HOME` 或常见 JDK 安装目录。
 
-| MACRO                  |  体积  | 功能  |
-|------------------------|--------|----------|
-|CC_USE_CURL             |  1.3M  | 使用 CURL 库提供 HTTP 网络功能。关闭后，assetsmanager等相关功能也会被去掉。quick 在 Android 下使用 Android 系统的 Java 接口提供 HTTP 网络功能，所以 CURL 关闭后仍然可以使用HttpRequest。 |
-|CC_USE_TIFF             |  514KB | 使用 TIFF 图像格式。 |
-|CC_USE_WEBP             |  208KB | 使用 WebP 图像格式。 |
-|CC_USE_JPEG             |  368KB | 使用 JPEG 图像格式。 |
-|CC_USE_PHYSICS          |  416KB | 使用物理引擎。 |
-|CC_USE_3D               |  212KB | 使用 3D 模块。 |
-|CC_USE_SQLITE           |  367KB | 使用 Lua 的 Sqlite 数据库扩展 lsqlite3。 |
-|CC_USE_CCSTUDIO         |  1.2M  | 使用 Cocos Studio 支持模块。 |
-|CC_USE_CCBUILDER        |  208KB | 使用 Cocos Builder 支持模块。 |
-|CC_USE_SPINE            |   92KB | 使用 Spine 支持模块。 |
-|CC_CODE_IDE_DEBUG_SUPPORT|       | 使用 cocos IDE 调试支持模块。在 release 版本里自动关闭，因此没有统计它在release版本下的体积。 |
+PowerShell 临时设置环境变量示例：
 
-
-只需要在 `Applicaiton.mk` 中将相应的宏设置为 `0`，然后重新编译就可以得到更小的可执行文件。
-
-> 在proj.android_no_anysdk工程中，以上可选模块均已经关闭。因此如果直接使用no_anysdk工程来编译，生成的apk包将不支持上述模块功能，如需要请自己修改相应的开关。
-
-还有一些常用的基础模块可以去除，由于可能影响常用的功能，请根据自己的情况移除。打开文件 frameworks/runtime-src/Classes/lua_module_register.h ，分别注释掉以下语句：
-
-
-```C++
-
-    register_cocosdenshion_module(L);   // 简单音效模块
-    register_network_module(L);         // 网络模块，如 socket 和 websocket
-    register_ui_moudle(L);              // 基础UI库，如编辑框等
-    register_extension_module(L);       // 基本扩展，如 TableView 等
-    register_audioengine_module(L);     // audio engine 模块
-
+```powershell
+$env:ANDROID_NDK_ROOT = "D:\Android\android-ndk-r21e"
+$env:ANDROID_HOME = "D:\Android\Sdk"
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
 ```
 
+~
 
+## 一键编译打包
 
+### 1. 准备项目目录
 
+确保你的项目目录包含 `src/main.lua`，例如：
 
+```text
+MyGame/
+├── src/
+│   ├── main.lua
+│   └── config.lua      # 可选：若存在，脚本会读取 CONFIG_SCREEN_ORIENTATION / WIDTH / HEIGHT
+├── res/                # 可选：图片、音频等资源
+└── config.json         # 可选：若包含合法的 init_cfg，则直接使用你的 config.json
+```
+
+引擎在打包时会自动把 `quick/framework` 和 `quick/cocos` 的 Lua 框架文件复制进 APK 的 `assets/src/`，无需手动拷贝。项目脚本中依然使用平时的写法（如 `require("framework.init")`、`require("cocos.init")`）。
+
+### 2. 执行打包脚本
+
+在引擎根目录打开 PowerShell 或 CMD，执行 `build-android.bat`（它是 `tools/build-android.ps1` 的包装器，因此后面的参数用 PowerShell 风格 `-参数名 值` 传递）：
+
+```bat
+rem 1. 默认打包 arm64-v8a（64 位 ARM 手机）
+build-android.bat -Project "D:\Projects\MyGame" -PackageName "com.example.mygame"
+
+rem 2. 指定多个 ABI（例如同时兼容 ARM64 和老款 32 位 ARM 手机）
+build-android.bat -Project "D:\Projects\MyGame" -Abi "arm64-v8a,armeabi-v7a" -PackageName "com.example.mygame"
+
+rem 3. 打包全部支持的 ABI（arm64-v8a + x86_64 + armeabi-v7a）
+build-android.bat -Project "D:\Projects\MyGame" -Abi all -PackageName "com.example.mygame"
+
+rem 4. 使用内置示例 2048 快速测试
+build-android.bat -Project "quick\samples\2048" -PackageName "com.example.g2048" -AppName "2048"
+```
+
+常用参数说明：
+
+- `-Project`（必填）：Lua 项目目录（含 `src` 和 `res`）。
+- `-Abi`：目标架构，逗号分隔（`arm64-v8a`、`x86_64`、`armeabi-v7a`），或填 `all`。默认为 `arm64-v8a`。
+- `-PackageName`：Android 包名（例如 `com.example.mygame`）。默认 `com.quickx64.app`。
+- `-AppName`：应用显示名称。默认取项目文件夹名。
+- `-Entry`：入口脚本路径（相对于 APK 根目录），默认 `src/main.lua`。
+- `-Output`：指定最终 APK 输出路径。默认为 `<项目目录>/dist/<AppName>-<Abi>.apk`。
+
+### 3. 签名说明
+
+- 如果不指定证书参数，脚本会默认使用 `~/.android/debug.keystore`（debug 调试证书）。如果这个文件不存在，脚本会自动用 `keytool` 生成一个，方便直接安装到手机测试。
+- 发布正式版本时，请传入你自己的 keystore：
+
+```bat
+build-android.bat -Project "D:\Projects\MyGame" -PackageName "com.example.mygame" ^
+  -Keystore "D:\keys\release.jks" -KeystorePassword "你的库密码" ^
+  -KeyAlias "你的别名" -KeyPassword "你的密钥密码" ^
+  -Output "D:\dist\MyGame-release.apk"
+```
+
+~
+
+## 手动编译原生 .so（不打包 APK）
+
+如果你只想用 NDK 编译原生动态库 `libcocos2dlua.so`：
+
+- 模板工程位于 `quick/templates/lua-template-quick/frameworks/runtime-src/proj.android-arm64`。
+- 在该目录下有 `jni/Android.mk` 和 `jni/Application.mk`（默认 `APP_ABI := arm64-v8a`）。
+- 通过环境变量 `COCOS2DX_ROOT` 指定引擎根目录，然后运行 `build-native.bat`（或直接执行 `ndk-build`）。
+
+建议日常打包仍使用根目录的 `build-android.bat`，它会自动在临时目录组装工程，不会污染你的源码目录。
+
+~
+
+## 第三方库与模块说明（重要）
+
+由于引擎上游自带的预编译 `.a` 库**只有 32 位（armeabi / armeabi-v7a / x86）**，没有 `arm64-v8a` 版本，为了支持 64 位原生编译，Android 模板做了如下处理：
+
+### 从源码编译的库（32 位与 64 位均支持）
+
+以下库已经从仓库内置源码（`external/android-src/`）在 NDK 编译时直接编译为当前目标 ABI 的静态库：
+
+- **libpng 1.6.10**：PNG 图片编解码完全正常。
+- **FreeType 2.5.3**：字体渲染正常。
+- **Chipmunk 7.0.1**：Chipmunk 物理引擎静态库正常编译（内置 `CP_USE_CGTYPES=0` 配置）。
+
+### 默认关闭的模块
+
+以下模块依赖仅有 32 位预编译 `.a` 的第三方库，因此在 Android 模板 `Application.mk` / `Android.mk` 中**默认关闭**（与 Windows x64 的全功能不同）：
+
+- `CC_USE_CURL=0`：关闭基于 libcurl 的 `HttpClient` / `AssetsManager` / `lua_xml_http_request`。**注意**：Quick 扩展里的 `network.HTTPRequest`（`CCHTTPRequest`，走 Java `QuickHTTPInterface`）以及 LuaSocket（`socket.tcp` / `socket.http`）**仍然可用**。
+- `CC_USE_JPEG=0` / `CC_USE_TIFF=0` / `CC_USE_WEBP=0`：关闭 JPEG / TIFF / WebP 图片解码（**PNG 不受影响**）。如果需要使用 JPG/WebP 图片，请先在编辑器/脚本中转换为 PNG。
+- `CC_USE_3D=0`：关闭 3D 精灵/模型模块（与引擎编译体积和第三方依赖裁剪保持一致）。
+- `CC_USE_SQLITE=0`：关闭 `lsqlite3` Lua 扩展（游戏存档可使用 `cc.UserDefault` 或 JSON 文件）。
+- `CC_USE_CCBUILDER=0`：关闭 CocosBuilder 旧格式（请使用 `CC_USE_CCSTUDIO=1` 对应的 Cocos Studio `.csb` 格式）。
+
+如果你确实需要以上某个模块（例如原生 `HttpClient`），需要自行获取对应第三方库的源码并交叉编译出 `arm64-v8a` 的 `.a` 静态库放入 `external/<模块>/prebuilt/android/arm64-v8a/`，然后在 `jni/Application.mk` 和 `jni/Android.mk` 中把对应的 `CC_USE_*` 改为 `1` 并加入 `LOCAL_STATIC_LIBRARIES`。
+
+### 引擎层已经包含的 Android 修复
+
+- `javaactivity-android.cpp`：`cocos_android_app_init` 等入口声明为 `extern "C"` 弱符号，避免在 64 位 ABI 上因 C++ 符号修饰名不同导致 JNI 找不到入口而崩溃。
+- `main.cpp`：使用 `extern "C"` 定义入口函数，与引擎声明一致。
+- 启动器默认不设置任何 XXTEA 密钥（与 Windows 版策略一致），直接运行普通 `.lua` 源码；如需加密 Lua 脚本，请参照 [对 Lua 字节码进行加密](../encrypt-lua-code/zh.md) 配置你自己的密钥。
+
+~
+
+## 常见问题
+
+1. **提示找不到 `NDK` 或 `SDK`**：检查是否设置了 `ANDROID_NDK_ROOT` / `NDK_ROOT` 与 `ANDROID_HOME` / `ANDROID_SDK_ROOT` 环境变量；设置完系统环境变量后需要**重新打开**终端窗口。
+2. **编译报 `'strcpy' called with string bigger than buffer`（FileServer.cpp）**：这是 Release 模式下不应该编译调试文件服务器导致的。`build-android.bat` 默认只编译 Release 必需的源文件（`NDK_DEBUG=0`，`CC_CODE_IDE_DEBUG_SUPPORT=0`），不会编译 `FileServer.cpp`。
+3. **编译报 `#include <version>` 找到 `version` 文件**：在 Windows 不区分大小写的文件系统上，不要在引擎根目录放名为 `VERSION`（无扩展名）的文件，否则 Clang 包含标准库 `<version>` 头文件时会误读它。本仓库使用 `version.txt` 避免该冲突。
+4. **安装到手机提示解析包错误**：确保手机的 Android 版本 >= 5.0（API 21），并且 APK 里包含了你手机 CPU 对应的 ABI（现在绝大多数手机都是 `arm64-v8a`）。
+
+**[THE END]**

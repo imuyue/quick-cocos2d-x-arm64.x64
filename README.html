@@ -19,11 +19,11 @@ html,body{color:black}*:not('#mkdbuttons'){margin:0;padding:0}#wrapper{font:15px
   <div id="wrapper">
       <p><a href="README_EN.md">English</a> | 中文</p>
 
-      <p>quick-cocos2d-x-x64 是在 Quick-Cocos2d-x（基于 <a href="https://github.com/u0u0/Quick-Cocos2dx-Community">Quick-Cocos2dx-Community 3.3</a>）之上适配的 Windows x64（64 位）版本，底层基于 Cocos2d-x 3.x，使用 Lua 5.1.5 运行时。</p>
+      <p>quick-cocos2d-x-x64 是在 Quick-Cocos2d-x（基于 <a href="https://github.com/u0u0/Quick-Cocos2dx-Community">Quick-Cocos2dx-Community 3.3</a>）之上适配的 64 位（Windows x64 与 Android ARM64）版本，底层基于 Cocos2d-x 3.x，使用 Lua 5.1.5 运行时。</p>
 
-<p>它保留了 Quick-Cocos2d-x 的核心 Lua 框架、player 模拟器、UI 控件库和示例，新增了完整的 x64 Visual Studio 工程与第三方依赖支持，并且不内置任何项目专用密钥：既可以直接运行未加密的 Lua 项目，也可以使用你自己的 XXTEA 密钥加密脚本后发布。</p>
+<p>它保留了 Quick-Cocos2d-x 的核心 Lua 框架、player 模拟器、UI 控件库和示例，新增了完整的 Windows x64 Visual Studio 工程与 Android arm64-v8a 支持，并且不内置任何项目专用密钥：既可以直接运行未加密的 Lua 项目，也可以使用你自己的 XXTEA 密钥加密脚本后发布。</p>
 
-<p><strong>原生 64 位：</strong> 引擎核心库 <code>libcocos2d.dll</code> 与模拟器 <code>player3.exe</code> 均以 x64（AMD64）编译运行，使用标准 Lua 5.1.5，摆脱 32 位进程的内存限制。</p>
+<p><strong>原生 64 位：</strong> Windows 端 <code>libcocos2d.dll</code> 与模拟器 <code>player3.exe</code> 以 x64（AMD64）编译运行；Android 端支持 <code>arm64-v8a</code>（同时兼容 <code>x86_64</code> 和 <code>armeabi-v7a</code>）。全平台使用标准 Lua 5.1.5，摆脱 32 位进程的内存限制。</p>
 
 <p><strong>开箱即编译：</strong> 常用 x64 第三方依赖已随仓库放在 <code>external/x64-deps</code> 中，无需额外安装 vcpkg，安装 Visual Studio 2022 即可一键构建。</p>
 
@@ -66,6 +66,7 @@ player3.exe -workdir "..\..\..\..\quick\samples\2048" -file "src\main.lua" -size
 
 <ul>
 <li><a href="docs/howto/setup_development_environment_on_windows/zh.html">设置 quick-cocos2d-x-x64 在 Windows 下的编译环境</a></li>
+<li><a href="docs/howto/compile-android/zh.md">编译 Android 工程（ARM64 / arm64-v8a）</a></li>
 <li><a href="docs/howto/use-project-win-x64/zh.html">如何使用 proj.x64 工程</a></li>
 <li><a href="docs/howto/create-project/zh.md">创建工程</a></li>
 <li><a href="docs/howto/player-user-manual/zh.html">player 使用说明</a></li>
@@ -101,6 +102,20 @@ player3.exe -workdir "..\..\..\..\quick\samples\2048" -file "src\main.lua" -size
 <p>本引擎<strong>不包含任何内置密钥</strong>。如果你希望发布时加密 Lua 脚本，可以在 <code>quick/bin</code> 目录下使用 <code>compile_scripts.bat</code> 配合你自己的密钥打包，具体参数和 C++ 设置方法见 <a href="docs/howto/encrypt-lua-code/zh.md">对 Lua 字节码进行加密</a>。</p>
 
 <blockquote><p><strong>注意</strong>：引擎不会自动解密经过外部加密的图片、Plist 或音频文件。若素材本身已加密，请先还原为标准资源格式后再运行。</p></blockquote>
+
+<p>~ </p>
+
+<h2 id="">Android ARM64 打包</h2>
+
+<p>使用根目录的 <code>build-android.bat</code> 一键编译并打包 Android APK，支持 <code>arm64-v8a</code>（默认）、<code>x86_64</code>、<code>armeabi-v7a</code>，无需 Ant 或 Gradle。需准备 NDK r21e、Android SDK Build Tools 和 JDK 17：</p>
+
+<pre><code>rem 默认打包 arm64-v8a
+build-android.bat -Project "D:\MyGame" -PackageName "com.example.mygame"
+
+rem 指定多个 ABI
+build-android.bat -Project "D:\MyGame" -Abi "arm64-v8a,armeabi-v7a" -PackageName "com.example.mygame"</code></pre>
+
+<p>默认输出到项目目录的 <code>dist/</code> 下，并使用 <code>~/.android/debug.keystore</code> 签名。更多参数请参阅 <a href="docs/howto/compile-android/zh.md">编译 Android 工程</a>。</p>
 
 <p>~ </p>
 

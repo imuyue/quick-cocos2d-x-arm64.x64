@@ -137,7 +137,15 @@ bool AppDelegate::applicationDidFinishLaunching()
     //register custom function
     //LuaStack* stack = engine->getLuaStack();
     //register_custom_function(stack->getLuaState());
-    
+
+    // Ensure standard src/ and res/ directories are on package.path and search paths
+    // (especially when loaded from APK assets/ on Android).
+    stack->addSearchPath("src");
+    stack->addSearchPath("res");
+    FileUtils::getInstance()->addSearchPath("res");
+    FileUtils::getInstance()->addSearchPath("res/");
+    stack->executeString("package.path = 'src/?.lua;src/?/init.lua;' .. package.path");
+
 #if (COCOS2D_DEBUG > 0 && CC_CODE_IDE_DEBUG_SUPPORT > 0)
     // NOTE:Please don't remove this call if you want to debug with Cocos Code IDE
     if (_launchMode)

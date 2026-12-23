@@ -2,11 +2,11 @@
 
 English | [中文](README.md)
 
-quick-cocos2d-x-x64 is a **Windows x64 (64-bit)** edition of Quick-Cocos2d-x, based on [Quick-Cocos2dx-Community 3.3](https://github.com/u0u0/Quick-Cocos2dx-Community) with Cocos2d-x 3.x and the standard Lua 5.1.5 runtime.
+quick-cocos2d-x-x64 is a **64-bit (Windows x64 & Android ARM64)** edition of Quick-Cocos2d-x, based on [Quick-Cocos2dx-Community 3.3](https://github.com/u0u0/Quick-Cocos2dx-Community) with Cocos2d-x 3.x and the standard Lua 5.1.5 runtime.
 
-It keeps the core Quick Lua framework, the `player` simulator, the UI widget library and the bundled samples, while adding complete x64 Visual Studio projects and 64-bit third-party dependencies. It ships **without any hardcoded private keys**: you can run plain Lua projects directly, or encrypt your own scripts with **your own** XXTEA key for release.
+It keeps the core Quick Lua framework, the `player` simulator, the UI widget library and the bundled samples, while adding complete x64 Visual Studio projects and Android `arm64-v8a` support, plus 64-bit third-party dependencies. It ships **without any hardcoded private keys**: you can run plain Lua projects directly, or encrypt your own scripts with **your own** XXTEA key for release.
 
-**Native 64-bit:** Both `libcocos2d.dll` and `player3.exe` are built as x86-64 (AMD64) on top of standard Lua 5.1.5, removing the 32-bit process memory limit.
+**Native 64-bit:** On Windows, `libcocos2d.dll` and `player3.exe` are built as x86-64 (AMD64); on Android, `arm64-v8a` is supported alongside `x86_64` and `armeabi-v7a`. Every target runs on standard Lua 5.1.5, removing the 32-bit process memory limit.
 
 **Ready to build:** Required x64 third-party libraries are bundled under `external/x64-deps`. No external vcpkg setup is needed — install Visual Studio 2022 and build in one step.
 
@@ -103,6 +103,33 @@ See [Encrypting Lua Bytecode (Chinese)](docs/howto/encrypt-lua-code/zh.md) for t
 
 ~
 
+
+## Android ARM64 APK Packaging
+
+The engine can package **ARM64 (`arm64-v8a`)**, **x86_64** and **ARMv7 (`armeabi-v7a`)** APKs with a single command, without Ant or Gradle:
+
+```bat
+rem Build arm64-v8a by default
+build-android.bat -Project "D:\MyGame" -PackageName "com.example.mygame"
+
+rem Build multiple ABIs (or -Abi all for arm64-v8a,x86_64,armeabi-v7a)
+build-android.bat -Project "D:\MyGame" -Abi "arm64-v8a,armeabi-v7a" -PackageName "com.example.mygame"
+```
+
+Requirements:
+- **Android NDK** (r21e recommended), set `NDK_ROOT` or `ANDROID_NDK_ROOT` (or pass `-NdkRoot`).
+- **Android SDK** with Build Tools (e.g. 35.0.0) and a platform `android.jar`, set `ANDROID_HOME` or `ANDROID_SDK_ROOT` (or pass `-SdkRoot`).
+- **JDK 17** (`JAVA_HOME`).
+
+By default it signs with `~/.android/debug.keystore` (auto-generated if missing). For release signing, pass `-Keystore`, `-KeystorePassword`, `-KeyAlias` and `-KeyPassword`. Output APKs are written to `<Project>\dist\` by default (override with `-Output`).
+
+Native library source build notes:
+- `libpng`, `freetype` and `chipmunk` are compiled from bundled sources under `external/android-src` for all ABIs.
+- On 64-bit Android ABIs, `curl`, `webp`, `tiff` and `jpeg` static prebuilt libraries are not bundled (32-bit only), so the default Android configuration disables `CC_USE_CURL`, `CC_USE_WEBP`, `CC_USE_TIFF`, `CC_USE_JPEG` (and Box2D physics via `CC_USE_PHYSICS=0` / 3D via `CC_USE_3D=0` / sqlite via `CC_USE_SQLITE=0`) while keeping Lua, UI, CocosStudio, Spine, Chipmunk physics, LuaSocket, Quick network (`HTTPRequest` via Java) and audio. If you need `HttpClient`/`curl` or WebP/JPEG decoding, build those libraries for `arm64-v8a` and enable their `CC_USE_*` flags in `Application.mk` and `Android.mk`.
+
+See [compile-android/zh.md](docs/howto/compile-android/zh.md) for the Chinese step-by-step guide.
+
+~
 
 ## Documentation
 

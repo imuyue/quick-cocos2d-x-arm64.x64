@@ -2,11 +2,11 @@
 
 [English](README_EN.md) | 中文
 
-quick-cocos2d-x-x64 是在 Quick-Cocos2d-x（基于 [Quick-Cocos2dx-Community 3.3](https://github.com/u0u0/Quick-Cocos2dx-Community)）之上适配的 **Windows x64（64 位）** 版本，底层基于 Cocos2d-x 3.x，使用 Lua 5.1.5 运行时。
+quick-cocos2d-x-x64 是在 Quick-Cocos2d-x（基于 [Quick-Cocos2dx-Community 3.3](https://github.com/u0u0/Quick-Cocos2dx-Community)）之上适配的 **64 位（Windows x64 与 Android ARM64）** 版本，底层基于 Cocos2d-x 3.x，使用 Lua 5.1.5 运行时。
 
-它保留了 Quick-Cocos2d-x 的核心 Lua 框架、player 模拟器、UI 控件库和示例，新增了完整的 x64 Visual Studio 工程与第三方依赖支持，并且**不内置任何项目专用密钥**：既可以直接运行未加密的 Lua 项目，也可以使用你自己的 XXTEA 密钥加密脚本后发布。
+它保留了 Quick-Cocos2d-x 的核心 Lua 框架、player 模拟器、UI 控件库和示例，新增了完整的 Windows x64 Visual Studio 工程与 Android `arm64-v8a` 工程支持，并且**不内置任何项目专用密钥**：既可以直接运行未加密的 Lua 项目，也可以使用你自己的 XXTEA 密钥加密脚本后发布。
 
-**原生 64 位：** 引擎核心库 `libcocos2d.dll` 与模拟器 `player3.exe` 均以 x64（AMD64）编译运行，使用标准 Lua 5.1.5，摆脱 32 位进程的内存限制。
+**原生 64 位：** Windows 端 `libcocos2d.dll` 与模拟器 `player3.exe` 以 x64（AMD64）编译运行；Android 端支持 `arm64-v8a`（同时兼容 `x86_64` 和 `armeabi-v7a`）。全平台使用标准 Lua 5.1.5，摆脱 32 位进程的内存限制。
 
 **开箱即编译：** 常用 x64 第三方依赖已随仓库放在 `external/x64-deps` 中，无需额外安装 vcpkg，安装 Visual Studio 2022 即可一键构建。
 
@@ -46,6 +46,7 @@ player3.exe -workdir "..\..\..\..\quick\samples\2048" -file "src\main.lua" -size
 ## 更进一步
 
 - [设置 quick-cocos2d-x-x64 在 Windows 下的编译环境](docs/howto/setup_development_environment_on_windows/zh.html)
+- [编译 Android 工程（ARM64 / arm64-v8a）](docs/howto/compile-android/zh.md)
 - [如何使用 proj.x64 工程](docs/howto/use-project-win-x64/zh.html)
 - [创建工程](docs/howto/create-project/zh.md)
 - [player 使用说明](docs/howto/player-user-manual/zh.html)
@@ -80,6 +81,28 @@ player3.exe -workdir "..\..\..\..\quick\samples\2048" -file "src\main.lua" -size
 本引擎**不包含任何内置密钥**。如果你希望发布时加密 Lua 脚本，可以在 `quick/bin` 目录下使用 `compile_scripts.bat` 配合你自己的密钥打包，具体参数和 C++ 设置方法见 [对 Lua 字节码进行加密](docs/howto/encrypt-lua-code/zh.md)。
 
 **注意**：引擎不会自动解密经过外部加密的图片、Plist 或音频文件。若素材本身已加密，请先还原为标准资源格式后再运行。
+
+~
+
+
+## Android ARM64 打包
+
+引擎支持打包 **ARM64（`arm64-v8a`）**、x86 64 位（`x86_64`）以及 ARMv7（`armeabi-v7a`）的 Android APK。
+
+使用根目录的一键打包脚本 `build-android.bat`，它会自动调用 NDK `ndk-build` 编译原生库、SDK Build Tools（`aapt2`、`d8`、`zipalign`、`apksigner`）和 JDK 完成资源打包、对齐与签名，**无需安装或配置 Ant、Gradle**：
+
+```bat
+rem 默认打包 arm64-v8a
+build-android.bat -Project "D:\MyGame" -PackageName "com.example.mygame"
+
+rem 同时打包 ARM64 + ARMv7（或传入 -Abi all 打包 arm64-v8a,x86_64,armeabi-v7a）
+build-android.bat -Project "D:\MyGame" -Abi "arm64-v8a,armeabi-v7a" -PackageName "com.example.mygame"
+```
+
+- 环境要求：**NDK r21e**（推荐，需支持 `arm64-v8a` 的版本）、**Android SDK Build Tools**（如 35.0.0，含 `android.jar`）、**JDK 17**。
+- 通过环境变量 `ANDROID_NDK_ROOT` / `NDK_ROOT` 和 `ANDROID_HOME` / `ANDROID_SDK_ROOT` 指定工具路径，也可用 `-NdkRoot`、`-SdkRoot` 参数显式传入。
+- 签名：默认使用 `~/.android/debug.keystore`（不存在会自动生成）。发布正式包请传 `-Keystore`、`-KeystorePassword`、`-KeyAlias`、`-KeyPassword` 指定自己的签名证书。
+- 输出位置：默认输出到 `<项目目录>/dist/` 下。详细说明见 [编译 Android 工程](docs/howto/compile-android/zh.md)。
 
 ~
 

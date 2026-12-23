@@ -1,6 +1,7 @@
-FREETYPE_ROOT := $(APP_PROJECT_PATH)/../third_party/freetype-2.5.3
+# Build FreeType 2.5.3 from bundled source (supports all NDK ABIs including arm64-v8a and x86_64).
+_LOCAL_DIR := $(call my-dir)
+FREETYPE_ROOT := $(abspath $(_LOCAL_DIR)/../../../android-src/freetype2)
 LOCAL_PATH := $(FREETYPE_ROOT)
-
 include $(CLEAR_VARS)
 LOCAL_MODULE := cocos_freetype2_static
 LOCAL_MODULE_FILENAME := freetype2
