@@ -29,6 +29,8 @@ quick-cocos2d-x-x64 是在 Quick-Cocos2d-x（基于 [Quick-Cocos2dx-Community 3.
 
 也可以使用 Visual Studio 2022（需安装“使用 C++ 的桌面开发”工作负载，含 MSVC v143 工具集）打开 `quick/player/proj.x64/player.sln`，选择 `Release | x64` 编译运行。
 
+如果需要兼容老设备的 **32 位 Windows（Win32）** 程序，根目录也提供了 `build-win32.bat` 脚本（或直接打开 `quick/player/proj.win32/player.sln` 选 `Release | Win32`），已适配 MSVC v143 工具集和 32 位第三方预编译库，输出在 `quick/player/proj.win32/Release.win32/player3.exe`。
+
 编译后无需手动设置环境变量即可启动 `player3.exe`（程序会依次查找环境变量 `QUICK_COCOS2DX_ROOT`、`QUICK_V3_ROOT`、命令行 `-quick` 参数，并从 exe 所在目录向上自动定位引擎根目录）。
 
 ![](docs/res/player_screenshot.png)
@@ -87,7 +89,7 @@ player3.exe -workdir "..\..\..\..\quick\samples\2048" -file "src\main.lua" -size
 
 ## Android ARM64 打包
 
-引擎支持打包 **ARM64（`arm64-v8a`）**、x86 64 位（`x86_64`）以及 ARMv7（`armeabi-v7a`）的 Android APK。
+引擎支持打包 **ARM64（`arm64-v8a`）**、**x86 32 位（`x86`）**、x86 64 位（`x86_64`）以及 **ARMv7（`armeabi-v7a`）** 的 Android APK。
 
 使用根目录的一键打包脚本 `build-android.bat`，它会自动调用 NDK `ndk-build` 编译原生库、SDK Build Tools（`aapt2`、`d8`、`zipalign`、`apksigner`）和 JDK 完成资源打包、对齐与签名，**无需安装或配置 Ant、Gradle**：
 
@@ -95,8 +97,11 @@ player3.exe -workdir "..\..\..\..\quick\samples\2048" -file "src\main.lua" -size
 rem 默认打包 arm64-v8a
 build-android.bat -Project "D:\MyGame" -PackageName "com.example.mygame"
 
-rem 同时打包 ARM64 + ARMv7（或传入 -Abi all 打包 arm64-v8a,x86_64,armeabi-v7a）
-build-android.bat -Project "D:\MyGame" -Abi "arm64-v8a,armeabi-v7a" -PackageName "com.example.mygame"
+rem 打包 32 位 x86（适用于部分安卓模拟器 / x86 设备）
+build-android.bat -Project "D:\MyGame" -Abi "x86" -PackageName "com.example.mygame"
+
+rem 同时打包多个 ABI（或传入 -Abi all 打包 arm64-v8a,armeabi-v7a,x86,x86_64）
+build-android.bat -Project "D:\MyGame" -Abi "arm64-v8a,x86" -PackageName "com.example.mygame"
 ```
 
 - 环境要求：**NDK r21e**（推荐，需支持 `arm64-v8a` 的版本）、**Android SDK Build Tools**（如 35.0.0，含 `android.jar`）、**JDK 17**。

@@ -8,8 +8,8 @@
     Path to the game project directory containing src/ (and optionally res/ and config.json).
 
 .PARAMETER Abi
-    Target ABI list, e.g. "arm64-v8a" (default), "arm64-v8a,x86_64", or "all"
-    ("arm64-v8a,x86_64,armeabi-v7a").
+    Target ABI list, e.g. "arm64-v8a" (default), "arm64-v8a,x86", or "all"
+    ("arm64-v8a,armeabi-v7a,x86,x86_64").
 
 .PARAMETER Output
     Final APK output file path. Defaults to <Project>/dist/<AppName>-<abi>.apk.
@@ -167,7 +167,7 @@ Info "JDK: $JdkHome"
 
 # --- Resolve ABI list ---
 if ($Abi.ToLowerInvariant() -eq "all") {
-    $abiList = @("arm64-v8a", "x86_64", "armeabi-v7a")
+    $abiList = @("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
 } else {
     $abiList = $Abi.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
 }

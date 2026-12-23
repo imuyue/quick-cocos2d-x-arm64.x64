@@ -158,7 +158,7 @@ sup {
 <body>
 <h1>编译 Android 工程（支持 ARM64 / arm64-v8a）</h1>
 
-<p>本引擎支持打包 <strong>ARM64（<code>arm64-v8a</code>）</strong>、<strong>x86 64 位（<code>x86_64</code>）</strong> 以及 <strong>ARMv7（<code>armeabi-v7a</code>）</strong> 的 Android APK。原生层使用标准 <strong>Lua 5.1.5</strong> 和 <strong>libc++（<code>c++_static</code>）</strong>，最低系统版本为 <strong>Android 5.0（API 21）</strong>。</p>
+<p>本引擎支持打包 <strong>ARM64（<code>arm64-v8a</code>）</strong>、<strong>ARMv7（<code>armeabi-v7a</code>）</strong>、<strong>x86 32 位（<code>x86</code>）</strong> 以及 <strong>x86 64 位（<code>x86_64</code>）</strong> 的 Android APK。原生层使用标准 <strong>Lua 5.1.5</strong> 和 <strong>libc++（<code>c++_static</code>）</strong>，最低系统版本为 <strong>Android 5.0（API 21）</strong>。</p>
 
 <p>引擎根目录提供了一键打包脚本 <strong><code>build-android.bat</code></strong>。它直接在命令行完成原生库编译、资源编译、dex 生成、APK 打包对齐与签名，<strong>不需要安装或配置 Ant、Gradle，也不需要 Eclipse ADT</strong>。</p>
 
@@ -186,8 +186,11 @@ build-android.bat -Project "D:\Projects\MyGame" -PackageName "com.example.mygame
 rem 2. 指定多个 ABI（ARM64 + ARMv7）
 build-android.bat -Project "D:\Projects\MyGame" -Abi "arm64-v8a,armeabi-v7a" -PackageName "com.example.mygame"
 
-rem 3. 打包全部支持的 ABI（arm64-v8a + x86_64 + armeabi-v7a）
+rem 3. 打包全部支持的 ABI（arm64-v8a + armeabi-v7a + x86 + x86_64）
 build-android.bat -Project "D:\Projects\MyGame" -Abi all -PackageName "com.example.mygame"
+
+rem 打包 32 位 x86 模拟器包
+build-android.bat -Project "D:\Projects\MyGame" -Abi "x86" -PackageName "com.example.mygame"
 
 rem 4. 使用内置示例 2048 快速测试
 build-android.bat -Project "quick\samples\2048" -PackageName "com.example.g2048" -AppName "2048"</code></pre>

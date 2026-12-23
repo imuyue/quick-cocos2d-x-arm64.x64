@@ -106,15 +106,20 @@ See [Encrypting Lua Bytecode (Chinese)](docs/howto/encrypt-lua-code/zh.md) for t
 
 ## Android ARM64 APK Packaging
 
-The engine can package **ARM64 (`arm64-v8a`)**, **x86_64** and **ARMv7 (`armeabi-v7a`)** APKs with a single command, without Ant or Gradle:
+The engine can package **ARM64 (`arm64-v8a`)**, **ARMv7 (`armeabi-v7a`)**, **x86 (32-bit Intel)** and **x86_64 (64-bit Intel)** APKs with a single command, without Ant or Gradle:
 
 ```bat
 rem Build arm64-v8a by default
 build-android.bat -Project "D:\MyGame" -PackageName "com.example.mygame"
 
-rem Build multiple ABIs (or -Abi all for arm64-v8a,x86_64,armeabi-v7a)
-build-android.bat -Project "D:\MyGame" -Abi "arm64-v8a,armeabi-v7a" -PackageName "com.example.mygame"
+rem Build 32-bit x86 (for x86 emulators/devices)
+build-android.bat -Project "D:\MyGame" -Abi "x86" -PackageName "com.example.mygame"
+
+rem Build multiple ABIs (or -Abi all for arm64-v8a,armeabi-v7a,x86,x86_64)
+build-android.bat -Project "D:\MyGame" -Abi "arm64-v8a,x86" -PackageName "com.example.mygame"
 ```
+
+**32-bit Windows (Win32) desktop build**: `build-win32.bat` is also provided at the repository root (or open `quick/player/proj.win32/player.sln` with `Release | Win32`), using MSVC v143 and bundled 32-bit prebuilt libraries. Output goes to `quick/player/proj.win32/Release.win32/player3.exe`.
 
 Requirements:
 - **Android NDK** (r21e recommended), set `NDK_ROOT` or `ANDROID_NDK_ROOT` (or pass `-NdkRoot`).

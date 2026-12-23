@@ -1,6 +1,6 @@
 # 编译 Android 工程（支持 ARM64 / arm64-v8a）
 
-本引擎支持打包 **ARM64（`arm64-v8a`）**、**x86 64 位（`x86_64`）** 以及 **ARMv7（`armeabi-v7a`）** 的 Android APK。原生层使用标准 **Lua 5.1.5** 和 **libc++（`c++_static`）**，最低系统版本为 **Android 5.0（API 21）**。
+本引擎支持打包 **ARM64（`arm64-v8a`）**、**ARMv7（`armeabi-v7a`）**、**x86 32 位（`x86`，适用于 Intel 安卓模拟器与 x86 设备）** 以及 **x86 64 位（`x86_64`）** 的 Android APK。原生层使用标准 **Lua 5.1.5** 和 **libc++（`c++_static`）**，最低系统版本为 **Android 5.0（API 21）**。
 
 引擎根目录提供了一键打包脚本 **`build-android.bat`**（内部调用 `tools/build-android.ps1`）。它直接在命令行完成原生库编译、资源编译、dex 生成、APK 打包对齐与签名，**不需要安装或配置 Ant、Gradle，也不需要 Eclipse ADT**。
 
@@ -60,17 +60,20 @@ build-android.bat -Project "D:\Projects\MyGame" -PackageName "com.example.mygame
 rem 2. 指定多个 ABI（例如同时兼容 ARM64 和老款 32 位 ARM 手机）
 build-android.bat -Project "D:\Projects\MyGame" -Abi "arm64-v8a,armeabi-v7a" -PackageName "com.example.mygame"
 
-rem 3. 打包全部支持的 ABI（arm64-v8a + x86_64 + armeabi-v7a）
+rem 3. 打包全部支持的 ABI（arm64-v8a + armeabi-v7a + x86 + x86_64）
 build-android.bat -Project "D:\Projects\MyGame" -Abi all -PackageName "com.example.mygame"
 
-rem 4. 使用内置示例 2048 快速测试
+rem 4. 打包 32 位 x86 模拟器包
+build-android.bat -Project "D:\Projects\MyGame" -Abi "x86" -PackageName "com.example.mygame"
+
+rem 5. 使用内置示例 2048 快速测试
 build-android.bat -Project "quick\samples\2048" -PackageName "com.example.g2048" -AppName "2048"
 ```
 
 常用参数说明：
 
 - `-Project`（必填）：Lua 项目目录（含 `src` 和 `res`）。
-- `-Abi`：目标架构，逗号分隔（`arm64-v8a`、`x86_64`、`armeabi-v7a`），或填 `all`。默认为 `arm64-v8a`。
+- `-Abi`：目标架构，逗号分隔（`arm64-v8a`、`armeabi-v7a`、`x86`、`x86_64`），或填 `all`（包含全部 4 种 ABI）。默认为 `arm64-v8a`。
 - `-PackageName`：Android 包名（例如 `com.example.mygame`）。默认 `com.quickx64.app`。
 - `-AppName`：应用显示名称。默认取项目文件夹名。
 - `-Entry`：入口脚本路径（相对于 APK 根目录），默认 `src/main.lua`。
