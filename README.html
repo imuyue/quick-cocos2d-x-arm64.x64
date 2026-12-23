@@ -1,39 +1,40 @@
 <!DOCTYPE html>  
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <title>quick-cocos2d-x README</title>
+  <title>quick-cocos2d-x-x64 README</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
-html,body{color:black}*:not('#mkdbuttons'){margin:0;padding:0}#wrapper{font:15px helvetica,arial,freesans,clean,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.7;padding:3px;background:#fff;border-radius:3px;-moz-border-radius:3px;-webkit-border-radius:3px}p{margin:1em 0}a{color:#4183c4;text-decoration:none}#wrapper{background-color:#fff;padding:30px;margin:15px;font-size:15px;line-height:1.6}#wrapper>*:first-child{margin-top:0 !important}#wrapper>*:last-child{margin-bottom:0 !important}@media screen{#wrapper{box-shadow:0 0 0 1px #cacaca, 0 0 0 4px #eee}}h1,h2,h3,h4,h5,h6{font-weight:700;line-height:1.7;cursor:text;position:relative;margin:1em 0 15px;padding:0}h1{font-size:2.5em;border-bottom:1px solid #ddd}h2{font-size:2em;border-bottom:1px solid #eee}h3{font-size:1.5em}h4{font-size:1.2em}h5{font-size:1em}h6{color:#777;font-size:1em}p,blockquote,table,pre{margin:15px 0}ul{padding-left:30px}ol{padding-left:30px}ol li ul:first-of-type{margin-top:0px}hr{background:transparent url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAYAAAAECAYAAACtBE5DAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyJpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMC1jMDYwIDYxLjEzNDc3NywgMjAxMC8wMi8xMi0xNzozMjowMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNSBNYWNpbnRvc2giIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6OENDRjNBN0E2NTZBMTFFMEI3QjRBODM4NzJDMjlGNDgiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6OENDRjNBN0I2NTZBMTFFMEI3QjRBODM4NzJDMjlGNDgiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDo4Q0NGM0E3ODY1NkExMUUwQjdCNEE4Mzg3MkMyOUY0OCIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDo4Q0NGM0E3OTY1NkExMUUwQjdCNEE4Mzg3MkMyOUY0OCIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PqqezsUAAAAfSURBVHjaYmRABcYwBiM2QSA4y4hNEKYDQxAEAAIMAHNGAzhkPOlYAAAAAElFTkSuQmCC) repeat-x 0 0;border:0 none;color:#ccc;height:4px;margin:15px 0;padding:0}#wrapper>h2:first-child{margin-top:0;padding-top:0}#wrapper>h1:first-child{margin-top:0;padding-top:0}#wrapper>h1:first-child+h2{margin-top:0;padding-top:0}#wrapper>h3:first-child,#wrapper>h4:first-child,#wrapper>h5:first-child,#wrapper>h6:first-child{margin-top:0;padding-top:0}a:first-child h1,a:first-child h2,a:first-child h3,a:first-child h4,a:first-child h5,a:first-child h6{margin-top:0;padding-top:0}h1+p,h2+p,h3+p,h4+p,h5+p,h6+p,ul li>:first-child,ol li>:first-child{margin-top:0}dl{padding:0}dl dt{font-size:14px;font-weight:bold;font-style:italic;padding:0;margin:15px 0 5px}dl dt:first-child{padding:0}dl dt>:first-child{margin-top:0}dl dt>:last-child{margin-bottom:0}dl dd{margin:0 0 15px;padding:0 15px}dl dd>:first-child{margin-top:0}dl dd>:last-child{margin-bottom:0}blockquote{border-left:4px solid #DDD;padding:0 15px;color:#777}blockquote>:first-child{margin-top:0}blockquote>:last-child{margin-bottom:0}table{border-collapse:collapse;border-spacing:0;font-size:100%;font:inherit}table th{font-weight:bold;border:1px solid #ccc;padding:6px 13px}table td{border:1px solid #ccc;padding:6px 13px}table tr{border-top:1px solid #ccc;background-color:#fff}table tr:nth-child(2n){background-color:#f8f8f8}img{max-width:100%}code,tt{margin:0 2px;padding:0 5px;white-space:nowrap;border:1px solid #eaeaea;background-color:#f8f8f8;border-radius:3px;font-family:Consolas, 'Liberation Mono', Courier, monospace;font-size:12px;color:#333}pre>code{margin:0;padding:0;white-space:pre;border:none;background:transparent}.highlight pre{background-color:#f8f8f8;border:1px solid #ccc;font-size:13px;line-height:19px;overflow:auto;padding:6px 10px;border-radius:3px}pre{background-color:#f8f8f8;border:1px solid #ccc;font-size:14px;line-height:19px;overflow:auto;padding:6px 10px;border-radius:3px;margin:26px 0}pre code,pre tt{background-color:transparent;border:none}.poetry pre{font-family:Georgia, Garamond, serif !important;font-style:italic;font-size:110% !important;line-height:1.6em;display:block;margin-left:1em}.poetry pre code{font-family:Georgia, Garamond, serif !important;word-break:break-all;word-break:break-word;-webkit-hyphens:auto;-moz-hyphens:auto;hyphens:auto;white-space:pre-wrap}sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;vertical-align:super;position:relative}sub{vertical-align:sub;top:-1px}@media print{body{background:#fff}img,pre,table,figure{page-break-inside:avoid}#wrapper{background:#fff;border:none}pre code{overflow:visible}}@media screen{body.inverted{color:#eee !important;border-color:#555;box-shadow:none}.inverted #wrapper,.inverted hr,.inverted p,.inverted td,.inverted li,.inverted h1,.inverted h2,.inverted h3,.inverted h4,.inverted h5,.inverted h6,.inverted th,.inverted .math,.inverted caption,.inverted dd,.inverted dt,.inverted blockquote{color:#eee !important;border-color:#555;box-shadow:none}.inverted td,.inverted th{background:#333}.inverted pre,.inverted code,.inverted tt{background:#eeeeee !important;color:#111}.inverted h2{border-color:#555555}.inverted hr{border-color:#777;border-width:1px !important}::selection{background:rgba(157,193,200,0.5)}h1::selection{background-color:rgba(45,156,208,0.3)}h2::selection{background-color:rgba(90,182,224,0.3)}h3::selection,h4::selection,h5::selection,h6::selection,li::selection,ol::selection{background-color:rgba(133,201,232,0.3)}code::selection{background-color:rgba(0,0,0,0.7);color:#eeeeee}code span::selection{background-color:rgba(0,0,0,0.7) !important;color:#eeeeee !important}a::selection{background-color:rgba(255,230,102,0.2)}.inverted a::selection{background-color:rgba(255,230,102,0.6)}td::selection,th::selection,caption::selection{background-color:rgba(180,237,95,0.5)}.inverted{background:#0b2531;background:#252a2a}.inverted #wrapper{background:#252a2a}.inverted a{color:#acd1d5}}.highlight .c{color:#998;font-style:italic}.highlight .err{color:#a61717;background-color:#e3d2d2}.highlight .k,.highlight .o{font-weight:bold}.highlight .cm{color:#998;font-style:italic}.highlight .cp{color:#999;font-weight:bold}.highlight .c1{color:#998;font-style:italic}.highlight .cs{color:#999;font-weight:bold;font-style:italic}.highlight .gd{color:#000;background-color:#fdd}.highlight .gd .x{color:#000;background-color:#faa}.highlight .ge{font-style:italic}.highlight .gr{color:#a00}.highlight .gh{color:#999}.highlight .gi{color:#000;background-color:#dfd}.highlight .gi .x{color:#000;background-color:#afa}.highlight .go{color:#888}.highlight .gp{color:#555}.highlight .gs{font-weight:bold}.highlight .gu{color:#800080;font-weight:bold}.highlight .gt{color:#a00}.highlight .kc,.highlight .kd,.highlight .kn,.highlight .kp,.highlight .kr{font-weight:bold}.highlight .kt{color:#458;font-weight:bold}.highlight .m{color:#099}.highlight .s{color:#d14}.highlight .na{color:#008080}.highlight .nb{color:#0086B3}.highlight .nc{color:#458;font-weight:bold}.highlight .no{color:#008080}.highlight .ni{color:#800080}.highlight .ne,.highlight .nf{color:#900;font-weight:bold}.highlight .nn{color:#555}.highlight .nt{color:#000080}.highlight .nv{color:#008080}.highlight .ow{font-weight:bold}.highlight .w{color:#bbb}.highlight .mf,.highlight .mh,.highlight .mi,.highlight .mo{color:#099}.highlight .sb,.highlight .sc,.highlight .sd,.highlight .s2,.highlight .se,.highlight .sh,.highlight .si,.highlight .sx{color:#d14}.highlight .sr{color:#009926}.highlight .s1{color:#d14}.highlight .ss{color:#990073}.highlight .bp{color:#999}.highlight .vc,.highlight .vg,.highlight .vi{color:#008080}.highlight .il{color:#099}.highlight .gc{color:#999;background-color:#EAF2F5}.type-csharp .highlight .k,.type-csharp .highlight .kt{color:#00F}.type-csharp .highlight .nf{color:#000;font-weight:normal}.type-csharp .highlight .nc{color:#2B91AF}.type-csharp .highlight .nn{color:#000}.type-csharp .highlight .s,.type-csharp .highlight .sc{color:#A31515}body.dark #wrapper{background:transparent !important;box-shadow:none !important}
+html,body{color:black}*:not('#mkdbuttons'){margin:0;padding:0}#wrapper{font:15px helvetica,arial,freesans,clean,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.7;padding:3px;background:#fff;border-radius:3px;-moz-border-radius:3px;-webkit-border-radius:3px}p{margin:1em 0}a{color:#4183c4;text-decoration:none}#wrapper{background-color:#fff;padding:30px;margin:15px;font-size:15px;line-height:1.6}#wrapper>*:first-child{margin-top:0 !important}#wrapper>*:last-child{margin-bottom:0 !important}@media screen{#wrapper{box-shadow:0 0 0 1px #cacaca, 0 0 0 4px #eee}}h1,h2,h3,h4,h5,h6{font-weight:700;line-height:1.7;cursor:text;position:relative;margin:1em 0 15px;padding:0}h1{font-size:2.5em;border-bottom:1px solid #ddd}h2{font-size:2em;border-bottom:1px solid #eee}h3{font-size:1.5em}h4{font-size:1.2em}h5{font-size:1em}h6{color:#777;font-size:1em}p,blockquote,table,pre{margin:15px 0}ul{padding-left:30px}ol{padding-left:30px}ol li ul:first-of-type{margin-top:0px}hr{background:transparent url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==) repeat-x 0 0;border:0 none;color:#ccc;height:4px;margin:15px 0;padding:0}#wrapper>h2:first-child{margin-top:0;padding-top:0}#wrapper>h1:first-child{margin-top:0;padding-top:0}#wrapper>h1:first-child+h2{margin-top:0;padding-top:0}#wrapper>h3:first-child,#wrapper>h4:first-child,#wrapper>h5:first-child,#wrapper>h6:first-child{margin-top:0;padding-top:0}a:first-child h1,a:first-child h2,a:first-child h3,a:first-child h4,a:first-child h5,a:first-child h6{margin-top:0;padding-top:0}h1+p,h2+p,h3+p,h4+p,h5+p,h6+p,ul li>:first-child,ol li>:first-child{margin-top:0}dl{padding:0}dl dt{font-size:14px;font-weight:bold;font-style:italic;padding:0;margin:15px 0 5px}dl dt:first-child{padding:0}dl dt>:first-child{margin-top:0}dl dt>:last-child{margin-bottom:0}dl dd{margin:0 0 15px;padding:0 15px}dl dd>:first-child{margin-top:0}dl dd>:last-child{margin-bottom:0}blockquote{border-left:4px solid #DDD;padding:0 15px;color:#777}blockquote>:first-child{margin-top:0}blockquote>:last-child{margin-bottom:0}table{border-collapse:collapse;border-spacing:0;font-size:100%;font:inherit}table th{font-weight:bold;border:1px solid #ccc;padding:6px 13px}table td{border:1px solid #ccc;padding:6px 13px}table tr{border-top:1px solid #ccc;background-color:#fff}table tr:nth-child(2n){background-color:#f8f8f8}img{max-width:100%}code,tt{margin:0 2px;padding:0 5px;white-space:nowrap;border:1px solid #eaeaea;background-color:#f8f8f8;border-radius:3px;font-family:Consolas, 'Liberation Mono', Courier, monospace;font-size:12px;color:#333}pre>code{margin:0;padding:0;white-space:pre;border:none;background:transparent}.highlight pre{background-color:#f8f8f8;border:1px solid #ccc;font-size:13px;line-height:19px;overflow:auto;padding:6px 10px;border-radius:3px}pre{background-color:#f8f8f8;border:1px solid #ccc;font-size:14px;line-height:19px;overflow:auto;padding:6px 10px;border-radius:3px;margin:26px 0}pre code,pre tt{background-color:transparent;border:none}.poetry pre{font-family:Georgia, Garamond, serif !important;font-style:italic;font-size:110% !important;line-height:1.6em;display:block;margin-left:1em}.poetry pre code{font-family:Georgia, Garamond, serif !important;word-break:break-all;word-break:break-word;-webkit-hyphens:auto;-moz-hyphens:auto;hyphens:auto;white-space:pre-wrap}sup,sub,a.footnote{font-size:1.4ex;height:0;line-height:1;vertical-align:super;position:relative}sub{vertical-align:sub;top:-1px}@media print{body{background:#fff}img,pre,table,figure{page-break-inside:avoid}#wrapper{background:#fff;border:none}pre code{overflow:visible}}
 
 @media print{
 #generated-toc-clone,#generated-toc{display:none!important}
 }
 
 </style>
-<style>#wrapper { max-width:540px; margin:0 auto }</style>
+<style>#wrapper { max-width:760px; margin:0 auto }</style>
 </head>
 <body class="normal mkscrivannotations firstload">
   <div id="wrapper">
-      <p>quick-cocos2d-x 是 cocos2d-x 开发商“<a href="http://www.chukong-inc.com/">触控科技</a>”专门针对 Lua 开发者推出的扩展版本。 </p>
+      <p><a href="README_EN.md">English</a> | 中文</p>
 
-<p>Quick-Cocos2d-x 基于 Cocos2d-x 开发，具有 Cocos2d-x 的所有优点。并在 Cocos2d-x 基础上添加了 Lua 脚本支持，和高级脚本框架。让开发商可以用更低的成本、更高的开发效率、更省的人力成本创造高品质手游产品。 </p>
+      <p>quick-cocos2d-x-x64 是在 Quick-Cocos2d-x（基于 <a href="https://github.com/u0u0/Quick-Cocos2dx-Community">Quick-Cocos2dx-Community 3.3</a>）之上适配的 Windows x64（64 位）版本，底层基于 Cocos2d-x 3.x，使用 Lua 5.1.5 运行时。</p>
 
-<p><strong>快速开发：</strong> 框架自带手游需要的各种基础服务，开发商能够将有限的资源投入到产品的玩法和用户体验上。 </p>
+<p>它保留了 Quick-Cocos2d-x 的核心 Lua 框架、player 模拟器、UI 控件库和示例，新增了完整的 x64 Visual Studio 工程与第三方依赖支持，并且不内置任何项目专用密钥：既可以直接运行未加密的 Lua 项目，也可以使用你自己的 XXTEA 密钥加密脚本后发布。</p>
 
-<p><strong>降低成本：</strong> 选择 Quick-Cocos2d-x，整个产品的绝大部分代码都可以使用 Lua 脚本语言完成开发。相比 C++ 能够显著降低人员成本，在开发效率上也具有明显优势。 </p>
+<p><strong>原生 64 位：</strong> 引擎核心库 <code>libcocos2d.dll</code> 与模拟器 <code>player3.exe</code> 均以 x64（AMD64）编译运行，使用标准 Lua 5.1.5，摆脱 32 位进程的内存限制。</p>
 
-<p><strong>优化用户体验：</strong> Quick-Cocos2d-x 提供了更容易使用 UI 库和脚本编译打包加密和自动更新等功能。让开发商可以用更低的成本快速改善产品的体验。 </p>
+<p><strong>开箱即编译：</strong> 常用 x64 第三方依赖已随仓库放在 <code>external/x64-deps</code> 中，无需额外安装 vcpkg，安装 Visual Studio 2022 即可一键构建。</p>
 
-<p><strong>成熟可靠：</strong> 目前使用 Cocos2d-x 平台开发的热门手游产品中，几乎一半都用到了 Lua 脚本语言。而 Quick-Cocos2d-x 作为 Cocos2d-x + Lua 的升级解决方案，保持了成熟可靠的特点。 </p>
+<p><strong>完整的 Quick 框架：</strong> 保留 Quick 的 Lua 面向对象框架、<code>ui</code> 控件库、CCSLoader（Cocos Studio UI）、Spine、Box2D / Chipmunk 物理、WebSocket 和 LuaSocket 网络支持。</p>
+
+<p><strong>自主可控的脚本加密：</strong> 引擎默认不设置任何 XXTEA 密钥，按标准方式读取未加密脚本和资源；需要保护代码时，使用 <code>compile_scripts</code> 配合你自己的密钥打包即可。</p>
 
 <ul>
-<li>quick-cocos2d-x 中文站 <a href="http://quick.cocos.org/">http://quick.cocos.org/</a></li>
-<li>新浪微博 <a href="http://weibo.com/quickcocos2dx">http://weibo.com/quickcocos2dx</a></li>
-<li>QQ 群 284148017, 243709595, 8952580</li>
-<li>CSDN 镜像仓库（国内访问稳定快速），和 github 仓库同步，地址 <a href="https://code.csdn.net/u014257247/quick-cocos2d-x">https://code.csdn.net/u014257247/quick-cocos2d-x</a></li>
+<li>上游社区版仓库 <a href="https://github.com/u0u0/Quick-Cocos2dx-Community">https://github.com/u0u0/Quick-Cocos2dx-Community</a></li>
+<li>原版 Quick-Cocos2d-x <a href="https://github.com/chukong/quick-cocos2d-x">https://github.com/chukong/quick-cocos2d-x</a></li>
+<li>当前仓库 Issues <a href="https://github.com/imuyue/quick-cocos2d-x-x64/issues">https://github.com/imuyue/quick-cocos2d-x-x64/issues</a></li>
 </ul>
 
 <p>~ </p>
@@ -41,26 +42,71 @@ html,body{color:black}*:not('#mkdbuttons'){margin:0;padding:0}#wrapper{font:15px
 <h2 id="">快速开始</h2>
 
 <ul>
-<li>下载最新版 quick-cocos2d-x</li>
-<li>运行 setup_mac.sh 或者 setup_win.bat</li>
-<li>启动 player/mac/player.app 或者 player/win/player.exe</li>
+<li>克隆或下载本仓库源码（Windows 10 / 11 64 位）</li>
+<li>（可选）运行根目录下的 <code>setup_win.bat</code> 设置环境变量 <code>QUICK_COCOS2DX_ROOT</code></li>
+<li>在根目录执行 <code>build-x64.bat</code> 编译 x64 引擎，然后运行 <code>quick/player/proj.x64/Release.x64/player3.exe</code></li>
 </ul>
 
+<p>也可以使用 Visual Studio 2022（需安装“使用 C++ 的桌面开发”工作负载，含 MSVC v143 工具集）打开 <code>quick/player/proj.x64/player.sln</code>，选择 <code>Release | x64</code> 编译运行。</p>
+
+<p>编译后无需手动设置环境变量即可启动 <code>player3.exe</code>（程序会依次查找环境变量 <code>QUICK_COCOS2DX_ROOT</code>、<code>QUICK_V3_ROOT</code>、命令行 <code>-quick</code> 参数，并从 exe 所在目录向上自动定位引擎根目录）。</p>
+
 <figure>
-<img src="player/welcome/res/player_screenshot.png" alt="" />
+<img src="docs/res/player_screenshot.png" alt="" />
 </figure>
+
+<p>在欢迎界面点击“示例”可以运行内置示例。也可以直接用命令行运行指定示例，例如 2048：</p>
+
+<pre><code>cd quick\player\proj.x64\Release.x64
+player3.exe -workdir "..\..\..\..\quick\samples\2048" -file "src\main.lua" -size 800x600 -disable-console</code></pre>
 
 <p>~ </p>
 
 <h2 id="">更进一步</h2>
 
 <ul>
-<li><a href="docs/howto/setup_development_environment_on_mac/zh.html">设置 quick-cocos2d-x 在 Mac 下的编译环境</a></li>
-<li><a href="docs/howto/setup_development_environment_on_windows/zh.html">设置 quick-cocos2d-x 在 Windows 下的编译环境</a></li>
-<li><a href="docs/howto/use-project-mac-and-win/zh.html">如何使用 proj.mac 和 proj.win32 工程</a></li>
+<li><a href="docs/howto/setup_development_environment_on_windows/zh.html">设置 quick-cocos2d-x-x64 在 Windows 下的编译环境</a></li>
+<li><a href="docs/howto/use-project-win-x64/zh.html">如何使用 proj.x64 工程</a></li>
+<li><a href="docs/howto/create-project/zh.md">创建工程</a></li>
+<li><a href="docs/howto/player-user-manual/zh.html">player 使用说明</a></li>
+<li><a href="docs/howto/use-ccsloader/zh.html">用 CCSLoader 读取 Cocos Studio 输出的场景/UI 文件</a></li>
+<li><a href="docs/howto/use-bindings-generator/zh.md">使用 bindings-generator 导出自定义 C++ 类</a></li>
+<li><a href="docs/howto/encrypt-lua-code/zh.md">对 Lua 字节码进行加密</a></li>
+<li><a href="docs/howto/events-in-quick/zh.md">Quick 事件参考</a></li>
 <li><a href="docs/api/index.html">API 文档</a></li>
-<li><a href="docs/howto/encrypt-lua-code/zh.html">对 Lua 字节码进行加密</a></li>
 </ul>
+
+<p>~ </p>
+
+<h2 id="">命令行启动参数</h2>
+
+<p><code>player3.exe</code> 支持以下常用参数：</p>
+
+<ul>
+<li><code>-workdir &lt;目录&gt;</code>：指定项目根目录（默认也是存档可写目录）。</li>
+<li><code>-file &lt;路径&gt;</code>：指定入口 Lua 脚本（默认 <code>$(PROJDIR)/src/main.lua</code>）。</li>
+<li><code>-writable &lt;目录&gt;</code>：单独指定存档、<code>UserDefault</code> 等可写文件输出目录。</li>
+<li><code>-package.path &lt;路径&gt;</code>：自定义 Lua <code>package.path</code>（支持 <code>$(PROJDIR)</code> 占位符）。</li>
+<li><code>-size &lt;宽&gt;x&lt;高&gt;</code>：指定窗口尺寸，例如 <code>-size 1280x720</code>。</li>
+<li><code>-landscape</code> / <code>-portrait</code>：切换横屏或竖屏预设尺寸。</li>
+<li><code>-scale &lt;倍数&gt;</code>：窗口缩放倍率。</li>
+<li><code>-console</code> / <code>-disable-console</code>：显示或隐藏调试控制台窗口。</li>
+<li><code>-quick &lt;路径&gt;</code>：手动指定引擎根目录。</li>
+</ul>
+
+<p>~ </p>
+
+<h2 id="">脚本加密说明（XXTEA）</h2>
+
+<p>本引擎<strong>不包含任何内置密钥</strong>。如果你希望发布时加密 Lua 脚本，可以在 <code>quick/bin</code> 目录下使用 <code>compile_scripts.bat</code> 配合你自己的密钥打包，具体参数和 C++ 设置方法见 <a href="docs/howto/encrypt-lua-code/zh.md">对 Lua 字节码进行加密</a>。</p>
+
+<blockquote><p><strong>注意</strong>：引擎不会自动解密经过外部加密的图片、Plist 或音频文件。若素材本身已加密，请先还原为标准资源格式后再运行。</p></blockquote>
+
+<p>~ </p>
+
+<h2 id="">开源协议</h2>
+
+<p>遵循原项目开源协议：Cocos2d-x、Quick-Cocos2d-x 及 Quick-Cocos2dx-Community 均采用 MIT 协议（第三方组件遵循各自许可证，详见 <code>licenses/</code> 目录）。</p>
 <!-- ##END MARKED WRAPPER## -->
     </div>
 </body>

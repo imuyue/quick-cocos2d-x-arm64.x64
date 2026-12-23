@@ -1,78 +1,84 @@
 # 对 Lua 字节码进行加密
 
-由于 luajit 不支持 64 位，2.2.6 默认使用 lua 5.1.5 版本，并提供将 lua 源码打包成通用字节码的工具 luac 。为了增强安全性， quick 提供了一个基本加密方案，使开发者可以对字节码作自定义的加密，防止对字节码的简单反编译工作。此方案配合原有的XXTEA加密方案，已经能够满足普通的加密需要。如果开发者需要更高强度的加密，可以与我们的合作伙伴 [娜迦信息](http://www.nagain.com/) 联系获取更高级别的安全方案。
+由于 luajit 不支持 64 位，本引擎默认使用 **lua 5.1.5** 版本，并提供将 lua 源码打包成通用字节码的工具 `luac`。为了增强安全性，quick 提供了字节码加密方案，配合 **XXTEA** 算法对脚本进行加密，防止对字节码的简单反编译。
 
-### 设置和启用加密模式
+> **重要说明**：本引擎**不内置任何默认或项目专用密钥**。引擎启动时默认不开启 XXTEA 解密，因此可以直接运行未加密的 `.lua` 源码。只有当你在代码中主动调用 `setXXTEAKeyAndSign` 设置自己的密钥后，引擎才会识别并解密对应的加密脚本。
 
-quick 默认使用正常编译字节码的方式。如果用户要对字节码进行加密，必须先设置并启用加密模式。
+### 一、使用 `compile_scripts` 配合自定义密钥加密（推荐）
 
-开启加密模式非常简单，只需要运行一下 bin 目录下提供的脚本工具即可完成。
+推荐使用 `quick/bin` 目录下的 `compile_scripts.bat` 工具。它内置了 PHP 解释器，**不需要另外安装 PHP**，也不需要修改引擎的虚拟机源码，直接传入你自己的密钥即可打包。
 
-mac 用户运行：
+在命令行窗口进入 `quick/bin` 目录运行：
 
+```bat
+cd quick\bin
+compile_scripts.bat -h
 ```
-set_encrypt.sh
+
+常用参数：
+
+- `-i`：源 Lua 文件所在目录。
+- `-o`：输出文件路径（zip 模式）或输出目录（files 模式）。
+- `-m`：编译打包模式：
+  - `zip`（默认）：将所有 Lua 字节码打包进一个 ZIP 压缩包。
+  - `files`：按原目录结构输出独立的编译文件（通常配合 `-e xxtea_chunk` 使用）。
+  - `c`：打包为 C 源文件数组（需配合 `-e xxtea_chunk`）。
+- `-e`：加密模式：
+  - `xxtea_zip`：对整个 ZIP 文件使用 XXTEA 加密，并在文件开头写入签名头。
+  - `xxtea_chunk`：对每个独立的字节码块使用 XXTEA 加密，并在每块开头写入签名头。
+- `-ek`：加密密钥（XXTEA 固定使用 **16 字节**密钥，请使用 16 个字符）。
+- `-es`：加密签名头（默认 `"XXTEA"`，必须与代码中设置的一致）。
+- `-ex`：加密文件的扩展名（仅 `xxtea_chunk` 模式有效，默认 `"lua"`）。
+
+#### 示例 1：逐文件加密（保留目录结构）
+
+将 `D:\Projects\hello\src` 下的所有 `.lua` 编译并用你自己的密钥加密，输出到 `src_encrypted` 目录，扩展名仍为 `.lua`：
+
+```bat
+compile_scripts.bat -i "D:\Projects\hello\src" -o "D:\Projects\hello\src_encrypted" -m files -e xxtea_chunk -ek "1234567890abcdef" -es "XXTEA" -ex lua
 ```
-windows 用户运行：
 
-```sh
-set_encrypt.bat
+执行后，目录下的每个文件（如 `main.lua`、`app\mod.lua`）都是带 `XXTEA` 文件头的加密字节码。
+
+#### 示例 2：打包成单个加密 ZIP
+
+```bat
+compile_scripts.bat -i "D:\Projects\hello\src" -o "D:\Projects\hello\game.zip" -m zip -e xxtea_zip -ek "1234567890abcdef" -es "XXTEA"
 ```
-如果运行一切正常，luac 工具将会被更新，相关的 lua 运行时代码会被相应的进行修改。set_encrypt 工具还会自动调用 make_framework_package 脚本工具重新编译打包更新 quick 平台目录下的所有 framework_precompiled.zip 文件。因此**在设置好加密模式后，需要重新编译 player 。**
 
-另外要注意的是，只有新建的工程才会使用新的 framework_precompiled.zip 文件；而在设置加密模式之前创建的 quick 工程里的 res/framework_precompiled.zip 文件并不会自己更新，需要用户手动进行更新，并重新编译工程。
+这种模式下，压缩包内每个 Lua 模块以模块名（例如 `main`、`app.mod`）作为键写入 `package.preload`。
 
-用户不必担心启用加密模式后无法恢复原来的正常模式。脚本在更新文件时已经对原来的文件进行了备份，可以很简单的进行恢复。具体方法请参考后面的说明。
+### 二、在引擎代码中启用解密
 
-成功开启加密模式后，如果再次运行 set_encrypt 脚本，将会配置一个新的加密环境。 新的加密环境下编译出来的字节码与旧的加密字节码是不能通用的。
+打包完成后，需要在加载脚本**之前**告诉引擎你的密钥和签名头。
 
-原有的加密环境同样留有备份文件，可以按需要进行恢复。利用这一功能，可以实现同一份代码编译成互不通用的加密字节码，在不同平台包或者渠道包中分开使用。
+#### 加载 `xxtea_chunk` 逐文件加密的目录
 
+在 `AppDelegate.cpp` 的 `applicationDidFinishLaunching()` 中，找到 `lua_module_register(L);` 或 `engine->executeScriptFile(...)` 之前的位置，加入：
 
-如果运行失败， set_encrypt 脚本会给出相应的提示，并恢复运行脚本之前的文件状态，不会对使用造成影响。
+```cpp
+LuaStack* stack = engine->getLuaStack();
+stack->setXXTEAKeyAndSign("1234567890abcdef", strlen("1234567890abcdef"), "XXTEA", strlen("XXTEA"));
+```
 
-常见的错误及解决：
+引擎的 Lua 加载器在读取到以 `XXTEA` 开头的文件时会自动解密；如果遇到不带 `XXTEA` 头的明文 `.lua` 文件，也会按普通脚本正常加载（两者可以共存）。
 
--   提示找不到需要修改的文件或无效的目录: 
+#### 加载 `xxtea_zip` 加密的 ZIP 包
 
-    -   确认 quick 是完整安装的，不缺少文件
-    -   确认脚本文件是在 bin 目录下运行的
+调用 `setXXTEAKeyAndSign` 后，使用 `loadChunksFromZIP` 加载该压缩包，再通过 `require` 执行入口模块：
 
+```cpp
+LuaStack* stack = engine->getLuaStack();
+stack->setXXTEAKeyAndSign("1234567890abcdef", strlen("1234567890abcdef"), "XXTEA", strlen("XXTEA"));
+stack->loadChunksFromZIP("res/game.zip");
+engine->executeString("require('main')");
+```
 
--   提示各种文件操作失败信息: 
+### 三、密钥与使用注意事项
 
-    -   确认 quick 是完整安装的，不缺少文件
-    -   确认当前用户有文件操作的权限
+- **密钥长度**：底层 `external/xxtea/xxtea.cpp` 固定按 **16 字节**处理密钥。少于 16 字节会自动补 `\0`，多于 16 字节的部分会被直接忽略。因此请务必使用 **16 位 ASCII 字符串**。
+- **密钥保密**：`setXXTEAKeyAndSign` 的密钥写在 C++ 二进制中，比放在 Lua 脚本里更难被直接搜到，但客户端加密本质上只能提高破解门槛，无法做到绝对防破解。请勿将真实商业项目的密钥硬编码在公开的仓库中。
+- **资源文件不会被自动解密**：引擎只对通过 `LuaStack` 加载的 Lua 脚本/字节码执行上述 XXTEA 解密。**图片（PNG/JPG/PVR）、Plist、配置文件、音频不会被自动解密**。如果你需要对图片等资源加密，请在应用层自行调用 `cc.Crypto:decryptXXTEA` 或 C++ 解密接口处理。
+- **字节码版本匹配**：`compile_scripts` 使用本仓库 `quick/bin/win32/luac.exe`（Lua 5.1.5）生成字节码，请勿混用 LuaJIT 或其他 Lua 版本生成的 `.luac` 文件。
 
-
--   提示编译失败: 
-
-    -   mac 用户请确认 make 工具是否能够正常工作，以及是否有相关操作权限
-    -   windows 用户请确认 VS2012 或 VS2013 是否已经正常安装，VS的环境变量是否已经正确配置并生效
-
-
-### 编译和使用加密字节码
-
-开启加密模式后，编译字节码的方式与原来并没有什么不同，仍然是使用 compile_scripts 脚本工具对 lua 文件进行编译和打包，以及用 XXTEA 对文件进行加密，脚本的命令行参数也没有任何变化；如果需要打包 framework， 也仍然可以使用 make_framework_package 脚本工具。
-
-不过，这时候编译出来的字节码，只有在当前加密模式下创建的工程，或者在当前加密模式下编译出来的player里，才能够正常运行。
-
-
-### 加密环境的备份与恢复
-
-加密环境的切换与以下几个文件有关：
-
--   lib/cocos2d-x/scripting/lua/lua/lua-5.1.5/src/lopcodes.def 
--   lib/cocos2d-x/scripting/lua/lua/lua-5.1.5/src/lopmodes.def 
--   mac平台:  bin/mac/luac
--   windows平台:  bin/win32/luac.exe
-
-set_encrypt 脚本工具会在运行时，会将以上文件改名，备份在原来所在的目录下。修改的方式是在文件名后加上“_bak_xxxxxx-xxxxxx”，其中“xxxxxx-xxxxxx”是备份时的计算机系统时间。
-
-因此，需要恢复哪一个加密环境，只需要找到对应的备份文件，将其改名恢复即可。
-
-正常情况下，最早的备份文件对应着初始的环境文件，将其恢复就可以返回未开启加密模式时的状态。
-
-
-
-**\[THE END\]**
+**[THE END]**

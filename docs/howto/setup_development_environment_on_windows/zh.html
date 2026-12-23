@@ -152,176 +152,123 @@ sup {
 	}
 }
 </style>
-<title>设置 Quick-Cocos2d-x 在 Windows 下的编译环境</title>
+<title>设置 quick-cocos2d-x-x64 在 Windows 下的编译环境</title>
 
 </head>
 <body>
-<h1>设置 Quick-Cocos2d-x 在 Windows 下的编译环境</h1>
+<h1>设置 quick-cocos2d-x-x64 在 Windows 下的编译环境</h1>
 
 <p>配置编译环境的基本步骤：</p>
 
 <ol>
-<li>下载 Quick-Cocos2d-x 源代码</li>
-<li>设置运行环境</li>
-<li>安装 Java SDK</li>
-<li>安装最新的 Android ADT bundle 和 Android NDK</li>
-<li>编译 LuaJavaBridge 示例，并在 Android 真机上进行测试</li>
+<li>下载 quick-cocos2d-x-x64 源代码</li>
+<li>安装 Visual Studio 2022（含 MSVC v143 与 Windows SDK）</li>
+<li>设置运行环境变量</li>
+<li>编译 x64 引擎并启动 player</li>
+<li>（可选）编译 Android 工程所需的 Java SDK 与 Android NDK</li>
 </ol>
 
+<p>~</p>
 
-<h2>Step 1: 下载 Quick-Cocos2d-x 源代码</h2>
+<h2>Step 1: 下载源代码</h2>
 
-<p>访问 <a href="https://github.com/chukong/quick-cocos2d-x/releases">https://github.com/chukong/quick-cocos2d-x/releases</a> 下载最新版 quick 源代码。</p>
+<p>克隆或下载本仓库：</p>
 
-<p>由于 <strong> Android SDK </strong> 和 <strong> NDK </strong> 的问题，<strong> Quick-Cocos2d-x 目录的放置有一定要求 </strong> ：</p>
+<pre><code>git clone https://github.com/imuyue/quick-cocos2d-x-x64.git</code></pre>
+
+<p>引擎根目录的放置建议：</p>
+
+<ul>
+<li>路径中尽量<strong>不要包含中文和空格</strong>（特别是后续要编译 Android NDK 工程时，路径含中文或空格会导致构建失败）。</li>
+<li>不需要放在某个特定磁盘分区，也不要放得太深导致路径超长。</li>
+</ul>
+
+<p>~</p>
+
+<h2>Step 2: 安装 Visual Studio 2022</h2>
+
+<p>从 <a href="https://visualstudio.microsoft.com/zh-hans/downloads/">Visual Studio 官网</a> 下载并安装 <strong>Visual Studio 2022 Community / Professional</strong>，或者仅安装命令行构建用的 <strong>Build Tools for Visual Studio 2022</strong>。</p>
+
+<p>安装时勾选工作负载 <strong>“使用 C++ 的桌面开发”</strong>，并确认包含以下组件：</p>
+
+<ul>
+<li><strong>MSVC v143 - VS 2022 C++ x64/x86 生成工具</strong></li>
+<li><strong>Windows 10 SDK</strong>（或 Windows 11 SDK）</li>
+</ul>
+
+<p>本仓库已经把常用的 x64 第三方依赖放在 <code>external/x64-deps</code> 中，<strong>无需另外安装或配置 vcpkg</strong>。</p>
+
+<p>~</p>
+
+<h2>Step 3: 设置运行环境</h2>
+
+<p>双击运行根目录下的 <strong>setup_win.bat</strong>，它会设置两个用户环境变量：</p>
+
+<ul>
+<li><code>QUICK_COCOS2DX_ROOT</code>：原版 Quick 习惯使用的环境变量，同时兼容部分脚本。</li>
+<li><code>QUICK_V3_ROOT</code>：本引擎命令行工具脚本（如 <code>create_project.bat</code>）使用。</li>
+</ul>
+
+<p>设置成功后重新打开命令行窗口即可生效。</p>
+
+<blockquote><p><strong>注意</strong>：运行 <code>player3.exe</code> 本身<strong>不强制</strong>要求先运行 <code>setup_win.bat</code>。只要从仓库目录内启动 <code>player3.exe</code>，程序会自动从 exe 所在目录向上查找到引擎根目录；你也可以在启动参数里传入 <code>-quick "引擎根目录路径\"</code> 显式指定。</p></blockquote>
+
+<p>~</p>
+
+<h2>Step 4: 编译 x64 引擎并启动 player</h2>
+
+<h3>方式一：一键脚本编译</h3>
+
+<p>在仓库根目录打开命令行窗口，执行：</p>
+
+<pre><code>rem 默认编译 Release|x64
+build-x64.bat
+
+rem 完整重新编译
+build-x64.bat Release rebuild
+
+rem 编译 Debug 版本
+build-x64.bat Debug</code></pre>
+
+<p>脚本会自动查找本机的 MSBuild.exe（支持正式版和预览版 Visual Studio）。如果未能自动找到，可以先设置环境变量 <code>MSBUILD_EXE</code> 指向你的 <code>MSBuild.exe</code> 再执行脚本。</p>
+
+<p>编译完成后，产物位于：</p>
+
+<pre><code>quick\player\proj.x64\Release.x64\player3.exe
+quick\player\proj.x64\Release.x64\libcocos2d.dll</code></pre>
+
+<p>同时脚本会自动把运行所需的所有 x64 第三方 DLL 复制到同一目录，直接运行 <code>player3.exe</code> 即可看到欢迎界面并运行内置示例。</p>
+
+<h3>方式二：使用 Visual Studio 编译</h3>
 
 <ol>
-<li>必须和 Android SDK/NDK 在同一个分区</li>
-<li>不能放在根目录</li>
-<li>路径中不能包含中文和空格（所以别放桌面了）</li>
+<li>用 Visual Studio 2022 打开 <code>quick\player\proj.x64\player.sln</code>。</li>
+<li>顶部配置选择 <code>Release | x64</code>（或 <code>Debug | x64</code>）。</li>
+<li>菜单 <strong>生成 -&gt; 生成解决方案</strong>。</li>
 </ol>
 
-
 <p>~</p>
 
-<h2>Step 2: 设置运行环境</h2>
+<h2>Step 5:（可选）Android 编译环境</h2>
 
-<p>运行 <strong>setup_win.bat</strong>，完成运行环境的设置工作，成功会看到如下界面：</p>
-
-<p><img src="res/howto_setup_development_environment_windows_00.png" alt="" /></p>
-
-<p>启动 <strong>player/win/player.exe</strong>，即可运行示例和您的项目。</p>
-
-<p><img src="res/howto_setup_development_environment_windows_00_.png" alt="" /></p>
-
-<p>~</p>
-
-<h2>Step 3: 安装 Java SDK</h2>
-
-<p>从 <a href="http://www.oracle.com/technetwork/java/javase/downloads/">http://www.oracle.com/technetwork/java/javase/downloads/</a> 下载最新版的 Java SDK，并进行安装。</p>
-
-<p>~</p>
-
-<h2>Step 4: 安装最新的 Android ADT bundle 和 Android NDK</h2>
-
-<p>1.从 <a href="http://developer.android.com/sdk/">http://developer.android.com/sdk/</a> 下载最新的 <strong> ADT Bundle for Windows </strong>。</p>
-
-<p>2.解压缩 adt-bundle-windows-x86-2014????.zip 。</p>
-
-<p>3.将目录 adt-bundle-windows-x86-2014???? 改名为 android 。</p>
-
-<p>4.将目录 android\sdk 改名为 android\android-sdk-windows 。</p>
-
-<p>5.从 <a href="http://developer.android.com/tools/sdk/ndk/index.html">http://developer.android.com/tools/sdk/ndk/index.html</a> 下载 Android NDK r9?</p>
-
-<p>6.解压缩 android-ndk-r9?-windows-x86.zip</p>
-
-<p>7.将目录 android-ndk-r9? 移动到 android\android-ndk-r9?</p>
-
-<pre><code>最终的目录结构:
-</code></pre>
-
-<pre><code>
-    &lt;PATH_TO&gt;\android\android-ndk-r9?
-    &lt;PATH_TO&gt;\android\android-sdk-windows
-    &lt;PATH_TO&gt;\android\eclipse
-</code></pre>
-
-<p><img src="res/howto_setup_development_environment_windows_01.png" alt="" /></p>
-
-<p>8.运行 <strong> android\android-sdk-windows\tools\android.bat </strong> , 选中 <strong> Android SDK 2.2 </strong>（ <strong> 如果看不到 Android SDK 2.2，请设置代理 </strong> ）, 然后安装需要的包。</p>
-
-<p><img src="res/howto_setup_development_environment_windows_02.png" alt="" /></p>
-
-<p>~</p>
-
-<h2>Step 5: 编译 LuaJavaBridge 示例，并在 Android 真机上进行测试</h2>
-
-<p>启动 命令行提示符 程序, 改变当前目录为 &lt;PATH_TO>\Quick-cocos2d-x\sample\luajavabridge\proj.android, 运行 build_native.bat:</p>
-
-<pre><code>
-cd Quick-cocos2d-x\sample\luajavabridge\proj.android
-build_native.bat
-</code></pre>
-
-<p>如果一切正常，等待几分钟以后会看到如下信息：</p>
-
-<pre><code>
-SharedLibrary  : libgame.so
-Install        : libgame.so =&gt; libs/armeabi/libgame.so
-</code></pre>
-
-<h3>将项目导入 Eclipse ADT</h3>
-
-<p>启动 &lt;PATH_TO>\eclipse\eclipse.exe, 导入 <strong> libcocos2dx </strong> 库（这个库是 Cocos2d-x 的 Java 支持）.</p>
-
-<p>1.选择菜单 <strong> File </strong> -> <strong> Import </strong>, 再选择 <strong> Android </strong> -> <strong> Existing Android Code Into Workspace </strong> :</p>
-
-<p><img src="res/howto_setup_development_environment_windows_06.png" alt="" /></p>
-
-<p>2.点击 <strong> Browse </strong> 按钮, 选择 <strong> \Quick-cocos2d-x\lib\cocos2d-x\cocos2dx\platform\android\java </strong> 目录:</p>
-
-<p><img src="res/howto_setup_development_environment_windows_07.png" alt="" /></p>
-
-<p>3.点击 Finish.</p>
-
-<p>4.重复上述步骤, 将 <strong> luajavabridge\proj.android </strong> 目录导入 Eclipse:</p>
-
-<p><img src="res/howto_setup_development_environment_windows_08.png" alt="" /></p>
-
-<p>5.在左侧 <strong> Package Explorer </strong> 里的 <strong> LuajavaBridge </strong> 项目上点击鼠标右键，选择菜单 <strong> Properties </strong> :</p>
-
-<p><img src="res/howto_setup_development_environment_windows_09.png" alt="" /></p>
-
-<p>6.如果 <strong> Library </strong> 中已经存在 <strong> libcocos2dx </strong> 项，请先删除。然后点击 <strong> Add </strong> 按钮, 再选择添加 <strong> libcocos2dx </strong> 库.</p>
-
-<p><img src="res/howto_setup_development_environment_windows_10.png" alt="" /></p>
-
-<p>7.导入完成。</p>
-
-<h3>设置 Android 设备允许真机调试</h3>
-
-<p>Android 官方文档：<a href="http://developer.android.com/tools/device.html">http://developer.android.com/tools/device.html</a></p>
-
-<ol>
-<li>Enable USB debugging on your device.
+<p><code>player3.exe</code> 和 x64 引擎编译<strong>不需要</strong> Java 或 Android NDK。只有当你需要编译 Android 包（<code>.so</code> / <code>.apk</code>）时才需要额外安装：</p>
 
 <ul>
-<li>On most devices running Android 3.2 or older, you can find the option under Settings > Applications > Development.</li>
-<li>On Android 4.0 and newer, it’s in Settings > Developer options.</li>
+<li><strong>Java JDK</strong>（建议使用与旧版 Android Gradle 工具兼容的版本，并配置 <code>JAVA_HOME</code>）</li>
+<li><strong>Android SDK</strong></li>
+<li><strong>Android NDK</strong>（本引擎使用 Lua 5.1.5，支持 <code>arm64-v8a</code> 与 <code>armeabi-v7a</code>）</li>
 </ul>
 
+<p>编译 Android 工程的方法请参考 <a href="../compile-android/zh.md">编译 Android 工程</a>。</p>
 
-<p> Note: On Android 4.2 and newer, Developer options is hidden by default. To make it available, go to Settings > About phone and tap Build number seven times. Return to the previous screen to find Developer options.</p>
+<p>~</p>
+
+<h2>常见问题</h2>
 
 <ul>
-<li>在系统设置中找到“开发者选项”，打开“USB调试”。</li>
+<li><strong>提示 <code>MSB8020</code> 找不到 <code>v100</code> / <code>v120</code> 平台工具集</strong>：说明你打开的是 <code>proj.win32</code> 下的旧工程。请使用 <code>quick\player\proj.x64\player.sln</code> 或根目录的 <code>build-x64.bat</code>。</li>
+<li><strong>提示缺少 <code>.dll</code> 文件</strong>：请在 <code>quick\player\proj.x64\Release.x64\</code> 目录内直接运行 <code>player3.exe</code>，不要单独把 exe 拷贝到别的文件夹。若 DLL 不全，重新运行 <code>build-x64.bat Release</code> 会自动复制齐全。</li>
+<li><strong>启动后黑屏或加载脚本报错</strong>：确认你的 Lua 脚本是普通 <code>.lua</code> 源码或标准 Lua 5.1 字节码。本引擎使用标准 Lua 5.1.5，不支持 LuaJIT 字节码。</li>
 </ul>
-</li>
-<li>Set up your system to detect your device.
-
-<ul>
-<li>If you’re developing on Windows, you need to install a USB driver for adb. For an installation guide and links to OEM drivers, see the OEM USB Drivers document.</li>
-<li>根据不同的机型，也许需要安装该机型特定的 USB 驱动程序。例如 Moto 就必须安装 Moto 的 USB 驱动。</li>
-</ul>
-</li>
-</ol>
-
-
-<h3>在设备上测试 LuaJavaBridge 示例</h3>
-
-<p>1.在 Eclipse 里选择菜单 <strong> Window </strong> -> <strong> Show View </strong> -> <strong> Other… </strong> , 再选择 <strong> Android </strong> -> <strong> Devices </strong>.</p>
-
-<p>2.如果设备设置完成，并且安装了正确的 USB 驱动，那么在 Devices 标签页中就可以看到你的设备:</p>
-
-<p><img src="res/howto_setup_development_environment_windows_11.png" alt="" /></p>
-
-<p>如果看不到设备，请仔细检查设备设置和驱动程序。</p>
-
-<p>3.在项目 <strong> LuajavaBridge </strong> 上点击鼠标右键, 选择菜单 <strong> Debug As </strong> -> <strong> Android Application </strong>. 如果一切正常，等一会儿就可以在设备上看到运行画面了：</p>
-
-<p><img src="res/howto_setup_development_environment_windows_12.png" alt="" /></p>
-
-<p>-EOF-</p>
 </body>
 </html>

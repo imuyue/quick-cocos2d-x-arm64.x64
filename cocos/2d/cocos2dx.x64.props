@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ImportGroup Label="PropertySheets" />
+  <PropertyGroup Label="UserMacros">
+    <EngineRoot>$(MSBuildThisFileDirectory)..\..\</EngineRoot>
+  </PropertyGroup>
+  <PropertyGroup>
+    <LinkIncremental>false</LinkIncremental>
+    <!-- Self-contained x64 dependencies bundled under <engine>\external\x64-deps -->
+    <X64DepsRoot Condition="'$(X64DepsRoot)' == ''">$(EngineRoot)external\x64-deps</X64DepsRoot>
+    <OldLwsRoot Condition="'$(OldLwsRoot)' == ''">$(X64DepsRoot)\libwebsockets-old\install</OldLwsRoot>
+    <ChipmunkRoot Condition="'$(ChipmunkRoot)' == ''">$(X64DepsRoot)\chipmunk-6.2.1\build-x64\src\Release</ChipmunkRoot>
+    <X64VcpkgRoot Condition="'$(X64VcpkgRoot)' == ''">$(X64DepsRoot)\vcpkg</X64VcpkgRoot>
+    <X64ProjectOutput Condition="'$(X64ProjectOutput)' == ''">$(EngineRoot)quick\player\proj.x64\$(Configuration).x64</X64ProjectOutput>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <Link>
+      <AdditionalDependencies>opengl32.lib;glew32.lib;z.lib;libpng16.lib;jpeg.lib;tiff.lib;libwebp.lib;iconv.lib;glfw3dll.lib;freetype.lib;winmm.lib;ws2_32.lib;chipmunk.lib;libbox2d.lib;libSpine.lib;websockets.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <!-- OldLwsRoot must precede vcpkg lib: WebSocket.cpp is built against bundled libwebsockets 1.2 headers -->
+      <AdditionalLibraryDirectories>$(OutDir);$(X64ProjectOutput);$(EngineRoot)external\Box2D\proj.x64\$(Configuration).x64;$(EngineRoot)cocos\editor-support\spine\proj.x64\$(Configuration).x64;$(ChipmunkRoot);$(OldLwsRoot)\lib;$(X64VcpkgRoot)\installed\x64-windows\lib;$(VcpkgRoot)installed\x64-windows\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <IgnoreAllDefaultLibraries>false</IgnoreAllDefaultLibraries>
+    </Link>
+    <ClCompile>
+      <!-- websockets\include\win32 (legacy 1.2 API) must precede vcpkg include (lws 4.5) -->
+      <AdditionalIncludeDirectories>$(EngineRoot)external\websockets\include\win32;$(EngineRoot)external\webp\include\win32;$(X64VcpkgRoot)\installed\x64-windows\include;$(VcpkgRoot)installed\x64-windows\include</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ProjectReference>
+      <UseLibraryDependencyInputs>false</UseLibraryDependencyInputs>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+</Project>

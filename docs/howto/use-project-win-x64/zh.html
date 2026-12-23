@@ -1,0 +1,87 @@
+<!DOCTYPE html>  
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <title>如何使用 proj.x64 工程</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+html,body{color:black}*:not('#mkdbuttons'){margin:0;padding:0}#wrapper{font:15px helvetica,arial,freesans,clean,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.7;padding:3px;background:#fff;border-radius:3px;-moz-border-radius:3px;-webkit-border-radius:3px}p{margin:1em 0}a{color:#4183c4;text-decoration:none}#wrapper{background-color:#fff;padding:30px;margin:15px;font-size:15px;line-height:1.6}#wrapper>*:first-child{margin-top:0 !important}#wrapper>*:last-child{margin-bottom:0 !important}@media screen{#wrapper{box-shadow:0 0 0 1px #cacaca, 0 0 0 4px #eee}}h1,h2,h3,h4,h5,h6{font-weight:700;line-height:1.7;cursor:text;position:relative;margin:1em 0 15px;padding:0}h1{font-size:2.5em;border-bottom:1px solid #ddd}h2{font-size:2em;border-bottom:1px solid #eee}h3{font-size:1.5em}h4{font-size:1.2em}h5{font-size:1em}h6{color:#777;font-size:1em}p,blockquote,table,pre{margin:15px 0}ul{padding-left:30px}ol{padding-left:30px}ol li ul:first-of-type{margin-top:0px}hr{background:transparent url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==) repeat-x 0 0;border:0 none;color:#ccc;height:4px;margin:15px 0;padding:0}#wrapper>h2:first-child{margin-top:0;padding-top:0}#wrapper>h1:first-child{margin-top:0;padding-top:0}#wrapper>h1:first-child+h2{margin-top:0;padding-top:0}#wrapper>h3:first-child,#wrapper>h4:first-child,#wrapper>h5:first-child,#wrapper>h6:first-child{margin-top:0;padding-top:0}a:first-child h1,a:first-child h2,a:first-child h3,a:first-child h4,a:first-child h5,a:first-child h6{margin-top:0;padding-top:0}h1+p,h2+p,h3+p,h4+p,h5+p,h6+p,ul li>:first-child,ol li>:first-child{margin-top:0}dl{padding:0}dl dt{font-size:14px;font-weight:bold;font-style:italic;padding:0;margin:15px 0 5px}dl dt:first-child{padding:0}dl dt>:first-child{margin-top:0}dl dt>:last-child{margin-bottom:0}dl dd{margin:0 0 15px;padding:0 15px}dl dd>:first-child{margin-top:0}dl dd>:last-child{margin-bottom:0}blockquote{border-left:4px solid #DDD;padding:0 15px;color:#777}blockquote>:first-child{margin-top:0}blockquote>:last-child{margin-bottom:0}table{border-collapse:collapse;border-spacing:0;font-size:100%;font:inherit}table th{font-weight:bold;border:1px solid #ccc;padding:6px 13px}table td{border:1px solid #ccc;padding:6px 13px}table tr{border-top:1px solid #ccc;background-color:#fff}table tr:nth-child(2n){background-color:#f8f8f8}img{max-width:100%}code,tt{margin:0 2px;padding:0 5px;white-space:nowrap;border:1px solid #eaeaea;background-color:#f8f8f8;border-radius:3px;font-family:Consolas, 'Liberation Mono', Courier, monospace;font-size:12px;color:#333}pre>code{margin:0;padding:0;white-space:pre;border:none;background:transparent}.highlight pre{background-color:#f8f8f8;border:1px solid #ccc;font-size:13px;line-height:19px;overflow:auto;padding:6px 10px;border-radius:3px}pre{background-color:#f8f8f8;border:1px solid #ccc;font-size:14px;line-height:19px;overflow:auto;padding:6px 10px;border-radius:3px;margin:26px 0}pre code,pre tt{background-color:transparent;border:none}
+
+@media print{
+#generated-toc-clone,#generated-toc{display:none!important}
+}
+
+</style>
+<style>#wrapper { max-width:760px; margin:0 auto }</style>
+</head>
+<body class="normal mkscrivannotations firstload">
+  <div id="wrapper">
+      <h1 id="">如何使用 proj.x64 工程</h1>
+
+<p>本仓库在 <code>proj.x64</code> 目录下提供完整的 64 位 Visual Studio 工程，不需要使用旧的 32 位 <code>proj.win32</code> 工程来编译 x64 版本。</p>
+
+<h3 id="">使用引擎自带的 x64 解决方案</h3>
+
+<p>引擎自带的 player 解决方案位于：</p>
+
+<pre><code>quick\player\proj.x64\player.sln</code></pre>
+
+<p>打开后包含以下项目：</p>
+
+<ul>
+<li><code>player3</code>：模拟器可执行程序（生成 <code>player3.exe</code>）</li>
+<li><code>libluacocos2d</code>：Lua 绑定静态库</li>
+<li><code>libcocos2d</code>：核心引擎动态库（生成 <code>libcocos2d.dll</code>）</li>
+<li><code>libbox2d</code>：Box2D 物理引擎静态库</li>
+<li><code>libSpine</code>：Spine 骨骼动画静态库</li>
+</ul>
+
+<p>~ </p>
+
+<h3 id="">在 Visual Studio 中调试你的游戏项目</h3>
+
+<ol>
+<li><p>用 Visual Studio 2022 打开 <code>quick\player\proj.x64\player.sln</code>。 </p></li>
+<li><p>确保从 Solution Explorer（解决方案管理器）中选中的是 <code>player3</code> 项目（如果显示为粗体就是当前启动项目；若不是，右键 <code>player3</code> 选择“设为启动项目”）。 </p></li>
+<li><p>选择菜单 <strong>项目 -&gt; 属性</strong>，打开属性页对话框。 </p></li>
+<li><p>从左侧选择 <strong>配置属性 / 调试</strong>。 </p></li>
+<li><p>在右侧“命令参数”中填写你的项目路径和入口脚本：</p>
+<pre><code>-workdir $(ProjectDir)..\..\..\..\samples\2048
+-file src\main.lua
+-landscape</code></pre></li>
+<li><p>确认“工作目录”为 <code>$(OutDir)</code>（默认值通常就是它，保证 exe 能找到同目录下的 <code>libcocos2d.dll</code> 等依赖库）。 </p></li>
+<li><p>按 <strong>F5</strong> 即可在 C++ 层打断点调试。 </p></li>
+</ol>
+
+<p>参数说明：</p>
+
+<ul>
+<li><code>-workdir</code>：你的 Lua 游戏项目根目录（里面有 <code>src</code> 和 <code>res</code>）。</li>
+<li><code>-file</code>：入口 Lua 文件相对路径（默认 <code>src\main.lua</code>）。</li>
+<li>第三个参数是指定启动时的屏幕尺寸/方向。如果是横屏，用 <code>-landscape</code>，如果是竖屏用 <code>-portrait</code>，也可以用 <code>-size 1280x720</code> 自定义宽高。 </li>
+</ul>
+
+<figure>
+<img src="res/visualstudio.png" alt="" />
+</figure>
+
+<p>~ </p>
+
+<h3 id="">创建新项目后如何在 x64 下运行</h3>
+
+<p>使用 <code>quick\bin\create_project.bat</code> 创建的新项目，默认生成的是 <code>frameworks\runtime-src\proj.win32</code>（32 位工程）。</p>
+
+<ul>
+<li><strong>推荐方式（纯 Lua 开发）</strong>：不需要修改或编译这些原生工程文件，直接用 x64 的 <code>player3.exe</code> 指定 <code>-workdir</code> 运行你的项目即可：
+<pre><code>player3.exe -workdir "D:\Projects\hello" -file "src\main.lua" -landscape</code></pre></li>
+<li><strong>进阶方式（修改了 C++ 代码或需要独立 exe）</strong>：复制引擎的 <code>quick\player\proj.x64</code> 工程作为模板，将 <code>AppDelegate.cpp</code> 和额外 C++ 源文件路径指向你的项目目录，并保留对引擎 <code>libluacocos2d.vcxproj</code> 的引用，即可编译出独立的 x64 游戏可执行文件。</li>
+</ul>
+
+<p>~ </p>
+
+<p><strong>[THE END]</strong></p>
+<!-- ##END MARKED WRAPPER## -->
+    </div>
+</body>
+</html>

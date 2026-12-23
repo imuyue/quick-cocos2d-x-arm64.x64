@@ -2,7 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
-<title>quick-cocos2d-x API Documents - ui</title>
+<title>quick-cocos2d-x v3 API Documents - ui</title>
 <link rel="stylesheet" href="luadocx-style.css" type="text/css" />
 <link rel="stylesheet" href="luadocx-style-monokai.css" type="text/css" />
 <script src="luadocx-highlight.min.js"></script>
@@ -28,6 +28,7 @@
             <li><a href="debug.html">debug</a></li>
             <li><a href="device.html">device</a></li>
             <li><a href="display.html">display</a></li>
+            <li><a href="filter.html">filter</a></li>
             <li><a href="functions.html">functions</a></li>
             <li><a href="index.html">init</a></li>
             <li><a href="json.html">json</a></li>
@@ -35,49 +36,9 @@
             <li><a href="luaoc.html">luaoc</a></li>
             <li><a href="network.html">network</a></li>
             <li><a href="scheduler.html">scheduler</a></li>
+            <li><a href="shortcodes.html">shortcodes</a></li>
             <li><a href="transition.html">transition</a></li>
             <li><strong>ui</strong></li>
-            <li><a href="cc_eventproxy.html">cc.EventProxy</a></li>
-            <li><a href="cc_gameobject.html">cc.GameObject</a></li>
-            <li><a href="cc_registry.html">cc.Registry</a></li>
-            <li><a href="cc_components_component.html">cc.components.Component</a></li>
-            <li><a href="cc_components_behavior_eventprotocol.html">cc.components.behavior.EventProtocol</a></li>
-            <li><a href="cc_components_behavior_statemachine.html">cc.components.behavior.StateMachine</a></li>
-            <li><a href="cc_components_ui_basiclayoutprotocol.html">cc.components.ui.BasicLayoutProtocol</a></li>
-            <li><a href="cc_components_ui_layoutprotocol.html">cc.components.ui.LayoutProtocol</a></li>
-            <li><a href="cc_init.html">cc.init</a></li>
-            <li><a href="cc_mvc_appbase.html">cc.mvc.AppBase</a></li>
-            <li><a href="cc_mvc_modelbase.html">cc.mvc.ModelBase</a></li>
-            <li><a href="cc_mvc_init.html">cc.mvc.init</a></li>
-            <li><a href="cc_net_sockettcp.html">cc.net.SocketTCP</a></li>
-            <li><a href="cc_net_init.html">cc.net.init</a></li>
-            <li><a href="cc_ui_uiboxlayout.html">cc.ui.UIBoxLayout</a></li>
-            <li><a href="cc_ui_uibutton.html">cc.ui.UIButton</a></li>
-            <li><a href="cc_ui_uicheckboxbutton.html">cc.ui.UICheckBoxButton</a></li>
-            <li><a href="cc_ui_uicheckboxbuttongroup.html">cc.ui.UICheckBoxButtonGroup</a></li>
-            <li><a href="cc_ui_uigroup.html">cc.ui.UIGroup</a></li>
-            <li><a href="cc_ui_uiimage.html">cc.ui.UIImage</a></li>
-            <li><a href="cc_ui_uilabel.html">cc.ui.UILabel</a></li>
-            <li><a href="cc_ui_uilayout.html">cc.ui.UILayout</a></li>
-            <li><a href="cc_ui_uipushbutton.html">cc.ui.UIPushButton</a></li>
-            <li><a href="cc_ui_uislider.html">cc.ui.UISlider</a></li>
-            <li><a href="cc_ui_uistretch.html">cc.ui.UIStretch</a></li>
-            <li><a href="cc_ui_init.html">cc.ui.init</a></li>
-            <li><a href="cc_utils_bytearray.html">cc.utils.ByteArray</a></li>
-            <li><a href="cc_utils_bytearrayvarint.html">cc.utils.ByteArrayVarint</a></li>
-            <li><a href="cc_utils_gettext.html">cc.utils.Gettext</a></li>
-            <li><a href="cc_utils_init.html">cc.utils.init</a></li>
-            <li><a href="cocos2dx_drawnodeex.html">cocos2dx.DrawNodeEx</a></li>
-            <li><a href="cocos2dx_event.html">cocos2dx.Event</a></li>
-            <li><a href="cocos2dx_geometry.html">cocos2dx.Geometry</a></li>
-            <li><a href="cocos2dx_global.html">cocos2dx.Global</a></li>
-            <li><a href="cocos2dx_layerex.html">cocos2dx.LayerEx</a></li>
-            <li><a href="cocos2dx_menuitemex.html">cocos2dx.MenuItemEx</a></li>
-            <li><a href="cocos2dx_nodeex.html">cocos2dx.NodeEx</a></li>
-            <li><a href="cocos2dx_objectbinding.html">cocos2dx.ObjectBinding</a></li>
-            <li><a href="cocos2dx_opengl.html">cocos2dx.OpenGL</a></li>
-            <li><a href="cocos2dx_sceneex.html">cocos2dx.SceneEx</a></li>
-            <li><a href="cocos2dx_spriteex.html">cocos2dx.SpriteEx</a></li>
           </ul>
 
         </td> <!-- navigation -->
@@ -112,34 +73,7 @@
             </tr>
 
             <tr>
-              <td class="summary" colspan="2">创建一个文字输入框，并返回 CCEditBox 对象。</td>
-            </tr>
-
-
-            <tr>
-              <td class="name" nowrap colspan="2"><a href="#anchor_ui_newMenu">ui.newMenu(items)</a></td>
-            </tr>
-
-            <tr>
-              <td class="summary" colspan="2">创建菜单，并返回 CCMenu 对象。</td>
-            </tr>
-
-
-            <tr>
-              <td class="name" nowrap colspan="2"><a href="#anchor_ui_newImageMenuItem">ui.newImageMenuItem(params)</a></td>
-            </tr>
-
-            <tr>
-              <td class="summary" colspan="2">创建一个图像菜单项，并返回 CCMenuItemSprite 对象。</td>
-            </tr>
-
-
-            <tr>
-              <td class="name" nowrap colspan="2"><a href="#anchor_ui_newTTFLabelMenuItem">ui.newTTFLabelMenuItem(params)</a></td>
-            </tr>
-
-            <tr>
-              <td class="summary" colspan="2">创建一个文字标签菜单项，并返回 CCMenuItemLabel 对象。</td>
+              <td class="summary" colspan="2">创建一个文字输入框，并返回 EditBox 对象。</td>
             </tr>
 
 
@@ -148,7 +82,7 @@
             </tr>
 
             <tr>
-              <td class="summary" colspan="2">用位图字体创建文本显示对象，并返回 CCLabelBMFont 对象。</td>
+              <td class="summary" colspan="2">用位图字体创建文本显示对象，并返回 LabelBMFont 对象。</td>
             </tr>
 
 
@@ -157,7 +91,7 @@
             </tr>
 
             <tr>
-              <td class="summary" colspan="2">使用 TTF 字体创建文字显示对象，并返回 CCLabelTTF 对象。</td>
+              <td class="summary" colspan="2">使用 TTF 字体创建文字显示对象，并返回 LabelTTF 对象。</td>
             </tr>
 
 
@@ -166,7 +100,7 @@
             </tr>
 
             <tr>
-              <td class="summary" colspan="2">创建带阴影的 TTF 文字显示对象，并返回 CCLabelTTF 对象。</td>
+              <td class="summary" colspan="2">创建带阴影的 TTF 文字显示对象，并返回 LabelTTF 对象。</td>
             </tr>
 
 
@@ -175,7 +109,7 @@
             </tr>
 
             <tr>
-              <td class="summary" colspan="2">创建带描边效果的 TTF 文字显示对象，并返回 CCLabelTTF 对象。</td>
+              <td class="summary" colspan="2">创建带描边效果的 TTF 文字显示对象，并返回 LabelTTF 对象。</td>
             </tr>
 
 
@@ -205,16 +139,16 @@
   <p>ui.newEditBox(params)</p>
 </blockquote>
 
-<p>创建一个文字输入框，并返回 CCEditBox 对象。</p>
+<p>创建一个文字输入框，并返回 EditBox 对象。</p>
 
 <p>可用参数：</p>
 
 <ul>
-<li>image: 输入框的图像，可以是图像名或者是 CCSprite9Scale 显示对象。用 display.newScale9Sprite() 创建 CCSprite9Scale 显示对象。</li>
+<li>image: 输入框的图像，可以是图像名或者是 Sprite9Scale 显示对象。用 display.newScale9Sprite() 创建 Sprite9Scale 显示对象。</li>
 <li>imagePressed: 输入状态时输入框显示的图像（可选）</li>
 <li>imageDisabled: 禁止状态时输入框显示的图像（可选）</li>
 <li>listener: 回调函数</li>
-<li>size: 输入框的尺寸，用 CCSize(宽度, 高度) 创建</li>
+<li>size: 输入框的尺寸，用 cc.size(宽度, 高度) 创建</li>
 <li>x, y: 坐标（可选）</li>
 </ul>
 
@@ -233,7 +167,7 @@ end
 local editbox = ui.newEditBox({
     image = "EditBox.png",
     listener = onEdit,
-    size = CCSize(200, 40)
+    size = cc.size(200, 40)
 })
 
 </code></pre>
@@ -270,142 +204,7 @@ end
 <h4>Returns</h4>
 
 <ul>
-<li>CCEditBox 文字输入框</li>
-</ul>
-
-            </dd>
-
-
-<!--            <dt class="--><!--">-->
-<!--              --><!--<a name="--><!--"></a>-->
-<!--              <h3>--><!--</h3>-->
-<!--            </dt>-->
-
-            <a name="anchor_ui_newMenu"></a>
-
-            <dd class="">
-
-<h3>ui.newMenu()</h3>
-
-<blockquote>
-  <p>ui.newMenu(items)</p>
-</blockquote>
-
-<p>创建菜单，并返回 CCMenu 对象。</p>
-
-<h4>Parameters</h4>
-
-<ul>
-<li>table <strong>items</strong> 菜单项的数组表</li>
-</ul>
-
-<h4>Returns</h4>
-
-<ul>
-<li>CCMenu CCMenu对象</li>
-</ul>
-
-            </dd>
-
-
-<!--            <dt class="--><!--">-->
-<!--              --><!--<a name="--><!--"></a>-->
-<!--              <h3>--><!--</h3>-->
-<!--            </dt>-->
-
-            <a name="anchor_ui_newImageMenuItem"></a>
-
-            <dd class="">
-
-<h3>ui.newImageMenuItem()</h3>
-
-<blockquote>
-  <p>ui.newImageMenuItem(params)</p>
-</blockquote>
-
-<p>创建一个图像菜单项，并返回 CCMenuItemSprite 对象。</p>
-
-<p>可用参数：</p>
-
-<ul>
-<li>image: 正常状态的按钮图像</li>
-<li>imageSelected: 按钮按下时的图像（可选）</li>
-<li>imageDisabled: 按钮被禁用时的图像（可选）</li>
-<li>listener: 回调函数</li>
-<li>tag: 按钮的 Tag，会传入回调函数。多个按钮使用同一个回调函数时，可根据 Tag 区分哪一个按钮被按下（可选）</li>
-<li>x, y: 坐标（可选）</li>
-<li>sound: 按钮按下时播放什么音效（可选）</li>
-</ul>
-
-<pre><code class="lua"><br />local function onButtonClicked(tag)
-    -- 按钮被按下
-end
-
-local item = ui.newImageMenuItem({
-    image = "Button.png",
-    imageSelected = "ButtonSelected.png",
-    listener = onButtonClicked
-})
-
--- 创建菜单并加入场景，否则菜单项不会工作
-local menu = ui.newMenu({item})
-scene:addChild(menu)
-
-</code></pre>
-
-<h4>Parameters</h4>
-
-<ul>
-<li>table <strong>params</strong> 参数表格对象</li>
-</ul>
-
-<h4>Returns</h4>
-
-<ul>
-<li>CCMenuItemSprite CCMenuItemSprite对象</li>
-</ul>
-
-            </dd>
-
-
-<!--            <dt class="--><!--">-->
-<!--              --><!--<a name="--><!--"></a>-->
-<!--              <h3>--><!--</h3>-->
-<!--            </dt>-->
-
-            <a name="anchor_ui_newTTFLabelMenuItem"></a>
-
-            <dd class="">
-
-<h3>ui.newTTFLabelMenuItem()</h3>
-
-<blockquote>
-  <p>ui.newTTFLabelMenuItem(params)</p>
-</blockquote>
-
-<p>创建一个文字标签菜单项，并返回 CCMenuItemLabel 对象。</p>
-
-<p>可用参数：</p>
-
-<ul>
-<li>listener: 回调函数</li>
-<li>tag: 按钮的 Tag，会传入回调函数。多个按钮使用同一个回调函数时，可根据 Tag 区分哪一个按钮被按下（可选）</li>
-<li>x, y: 坐标（可选）</li>
-<li>sound: 按钮按下时播放什么音效（可选）</li>
-</ul>
-
-<p>以及所有可以用于 ui.newTTFLabel() 的参数。</p>
-
-<h4>Parameters</h4>
-
-<ul>
-<li>table <strong>params</strong> 参数表格对象</li>
-</ul>
-
-<h4>Returns</h4>
-
-<ul>
-<li>CCMenuItemLabel CCMenuItemLabel对象</li>
+<li>EditBox 文字输入框</li>
 </ul>
 
             </dd>
@@ -426,7 +225,7 @@ scene:addChild(menu)
   <p>ui.newBMFontLabel(params)</p>
 </blockquote>
 
-<p>用位图字体创建文本显示对象，并返回 CCLabelBMFont 对象。</p>
+<p>用位图字体创建文本显示对象，并返回 LabelBMFont 对象。</p>
 
 <p>BMFont 通常用于显示英文内容，因为英文字母加数字和常用符号也不多，生成的 BMFont 文件较小。如果是中文，应该用 TTFLabel。</p>
 
@@ -455,7 +254,7 @@ scene:addChild(menu)
 <h4>Returns</h4>
 
 <ul>
-<li>CCLabelBMFont CCLabelBMFont对象</li>
+<li>LabelBMFont LabelBMFont对象</li>
 </ul>
 
             </dd>
@@ -476,7 +275,7 @@ scene:addChild(menu)
   <p>ui.newTTFLabel(params)</p>
 </blockquote>
 
-<p>使用 TTF 字体创建文字显示对象，并返回 CCLabelTTF 对象。</p>
+<p>使用 TTF 字体创建文字显示对象，并返回 LabelTTF 对象。</p>
 
 <p>可用参数：</p>
 
@@ -484,10 +283,10 @@ scene:addChild(menu)
 <li>text: 要显示的文本</li>
 <li>font: 字体名，如果是非系统自带的 TTF 字体，那么指定为字体文件名</li>
 <li>size: 文字尺寸，因为是 TTF 字体，所以可以任意指定尺寸</li>
-<li>color: 文字颜色（可选），用 ccc3() 指定，默认为白色</li>
+<li>color: 文字颜色（可选），用 cc.c3b() 指定，默认为白色</li>
 <li>align: 文字的水平对齐方式（可选）</li>
 <li>valign: 文字的垂直对齐方式（可选），仅在指定了 dimensions 参数时有效</li>
-<li>dimensions: 文字显示对象的尺寸（可选），使用 CCSize() 指定</li>
+<li>dimensions: 文字显示对象的尺寸（可选），使用 cc.size() 指定</li>
 <li>x, y: 坐标（可选）</li>
 </ul>
 
@@ -515,10 +314,10 @@ local label = ui.newTTFLabel({
     text = "Hello, World\n您好，世界",
     font = "Arial",
     size = 64,
-    color = ccc3(255, 0, 0), -- 使用纯红色
+    color = cc.c3b(255, 0, 0), -- 使用纯红色
     align = ui.TEXT_ALIGN_LEFT,
     valign = ui.TEXT_VALIGN_TOP,
-    dimensions = CCSize(400, 200)
+    dimensions = cc.size(400, 200)
 })
 
 </code></pre>
@@ -532,7 +331,7 @@ local label = ui.newTTFLabel({
 <h4>Returns</h4>
 
 <ul>
-<li>CCLabelTTF CCLabelTTF对象</li>
+<li>LabelTTF LabelTTF对象</li>
 </ul>
 
             </dd>
@@ -553,12 +352,12 @@ local label = ui.newTTFLabel({
   <p>ui.newTTFLabelWithShadow(params)</p>
 </blockquote>
 
-<p>创建带阴影的 TTF 文字显示对象，并返回 CCLabelTTF 对象。</p>
+<p>创建带阴影的 TTF 文字显示对象，并返回 LabelTTF 对象。</p>
 
 <p>相比 ui.newTTFLabel() 增加一个参数：</p>
 
 <ul>
-<li>shadowColor: 阴影颜色（可选），用 ccc3() 指定，默认为黑色</li>
+<li>shadowColor: 阴影颜色（可选），用 cc.c4b() 指定，默认为黑色</li>
 </ul>
 
 <h4>Parameters</h4>
@@ -570,7 +369,7 @@ local label = ui.newTTFLabel({
 <h4>Returns</h4>
 
 <ul>
-<li>CCLabelTTF CCLabelTTF对象</li>
+<li>LabelTTF LabelTTF对象</li>
 </ul>
 
             </dd>
@@ -591,11 +390,11 @@ local label = ui.newTTFLabel({
   <p>ui.newTTFLabelWithOutline(params)</p>
 </blockquote>
 
-<p>创建带描边效果的 TTF 文字显示对象，并返回 CCLabelTTF 对象。</p>
+<p>创建带描边效果的 TTF 文字显示对象，并返回 LabelTTF 对象。</p>
 
 <p>相比 ui.newTTFLabel() 增加一个参数：</p>
 
-<pre><code>outlineColor: 描边颜色（可选），用 ccc3() 指定，默认为黑色
+<pre><code>outlineColor: 描边颜色（可选），用 cc.c4b() 指定，默认为黑色
 </code></pre>
 
 <h4>Parameters</h4>
@@ -607,7 +406,7 @@ local label = ui.newTTFLabel({
 <h4>Returns</h4>
 
 <ul>
-<li>CCLabelTTF CCLabelTTF对象</li>
+<li>LabelTTF LabelTTF对象</li>
 </ul>
 
             </dd>
@@ -624,7 +423,7 @@ local label = ui.newTTFLabel({
     </table> <!-- id="main" -->
 
     <div id="about">
-      <i>update: 2014-07-07 10:25:58, generated by <a href="http://github.com/dualface/luadocx">luadocx 1.3</a></i>
+      <i>update: 2014-09-19 16:07:27, generated by <a href="http://github.com/dualface/luadocx">luadocx 1.3</a></i>
     </div> <!-- id="about" -->
 
   </div> <!-- id="container" -->
